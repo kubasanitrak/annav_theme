@@ -317,8 +317,9 @@
 
 	.loading {
 		
-		.header-title {
-			opacity: 0;
+		.header-title,
+		.project-detail--title {
+			opacity: 0.0;
 			// &:nth-of-type(3),
 			// &:nth-of-type(4),
 			// .doubled-line {
@@ -327,16 +328,53 @@
 		// }
 		// .site-subtitle {
 		// 	opacity: 0;
-			transform: translateY($prlx-dist);
+			// transform: translateY($prlx-dist);
+
+		    font-variation-settings: 'wght' 10;
+			// transition: 
+			// 	/*property	duration	delay */
+			// 	opacity		$intro-t	0.0s	ease-in-out,
+			// 	// transform	$intro-t*3	0.0s	$cubic4;
+			// 	font-variation-settings 650ms $intro-t*3 ease-in-out;
 		}
 	}
 
-	.header-title {
-		transition: 
-			/*property	duration	delay */
-			opacity		$intro-t	0.0s	ease-in-out,
-			transform	$intro-t*3	0.0s	$cubic4;
+	.header-title,
+	.project-detail--title {
+		opacity: 1.0;
+		font-family: 'FF-Title-Var';
+		font-weight: normal;
+		font-style: normal;
+		font-variation-settings: 'wght' 333;
+				/*
+		transition:
+				opacity		0.0s		$intro-t*1.25	ease-in-out,
+				// transform	$intro-t*3	0.0s	$cubic4;
+				font-variation-settings $intro-t*1.5 $intro-t*0.5 ease-in-out;
+		*/
+		transition-property: opacity, font-variation-settings;
+		transition-delay: 0.0s, $intro-t*0.5;
+		transition-duration: $intro-t*1.25, $intro-t*1.5;
+		transition-timing-function: ease-in-out;
 	}
+	.project-detail--title {
+		transition-delay: 0.0s, $intro-t * -0.15;
+	}
+
+	// h1.ff-title {
+	// 	font-family: 'FF-Title-Var';
+	// 	font-weight: normal;
+	// 	font-style: normal;
+	//     min-height: 408px;
+	//     font-variation-settings: 'wght' 10;
+	// }
+
+	// h1.ff-title:hover {
+	// 	font-variation-settings: 'wght' 333;
+	// 	transition: 
+	// 		color 200ms 0.0s ease-out, 
+	// 		font-variation-settings 650ms 200ms ease-in-out;
+	// }
 
 	// .site-subtitle {
 	// 	transition: 
@@ -346,17 +384,17 @@
 	// }
 
 	.header-title {
-		opacity: 1;
-		transform: translateY(0);
+		// opacity: 1;
+		// transform: translateY(0);
 
 		// &:nth-of-type(3),
 		// &:nth-of-type(4),
 		// .doubled-line {
 		// 	transform: translateY(.15em);
 		// }
-		&:nth-of-type(1) {
-			transition-delay: calc(#{$intro-t} + (var(--stagger-t) * 1) ), 0.0s; //opacity, transform
-		}
+		// &:nth-of-type(1) {
+		// 	transition-delay: calc(#{$intro-t} + (var(--stagger-t) * 1) ), 0.0s; //opacity, transform
+		// }
 		// &:nth-of-type(2),
 		// .doubled-line {
 		// 	transition-delay: calc(#{$intro-t} + (var(--stagger-t) * 2) ), calc(var(--intro-delay) * 4); //opacity, transform

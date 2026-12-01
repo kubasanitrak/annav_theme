@@ -564,6 +564,8 @@ html {
 		&---inner {
 			width: 100%;
 			min-width: 0;
+			position: relative;
+			overflow: hidden;
 		}
 		&---img_container {
 			width: 100%;

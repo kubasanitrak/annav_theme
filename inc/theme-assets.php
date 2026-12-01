@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 function annav_asset_version( $relative_path ) {
 	$path = get_template_directory() . $relative_path;
 
-	return file_exists( $path ) ? (string) filemtime( $path ) : '1.0.0';
+	return file_exists( $path ) ? (string) filemtime( $path ) : '1.0.1';
 }
 
 /**

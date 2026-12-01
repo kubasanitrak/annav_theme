@@ -6,44 +6,55 @@
 	nav {
 		position: relative;
 		display: flex;
+		width: auto;
 		width: 100%;
+		gap: var(--gap);
 		@include mq(mq-land) {
 			width: 22em;
 			margin: auto;
 		}
+		justify-content: center;
 		align-items: center;
-		justify-content: space-between;
+		// justify-content: space-between;
 		font-size: $fz-PLAIN;
 		height: calc(.75em + .75em + (#{$fz-PLAIN} * 1.0));
-		border-radius: $btn-RADIUS;
-		border: $line-THICK solid var(--HM-orange);
+		// border-radius: $btn-RADIUS;
+		// border: $line-THICK solid var(--annav-sand);
 		overflow: hidden;
-		&::after {
-			content: "";
-			display: block;
-			display: flex;
-			position: absolute;
-			background-color: hsla(var(--HM-orange-hsl), 1);
-			border-radius: $btn-RADIUS;
-			top: 0;
-			left: 0;
-			width: calc(50% + var(--gap));
-			@include mq(mq-land) {
-				width: calc(50% + (var(--gap) * .5));
-			}
-			height: 100%;
-			transition: transform #{$dur}s ease-in-out;
-			z-index: 0;
-		}
+		// &::after {
+		// 	content: "";
+		// 	display: block;
+		// 	display: flex;
+		// 	position: absolute;
+		// 	background-color: hsla(var(--annav-sand-hsl), 1);
+		// 	border-radius: $btn-RADIUS;
+		// 	top: 0;
+		// 	left: 0;
+		// 	width: calc(50% + var(--gap));
+		// 	@include mq(mq-land) {
+		// 		width: calc(50% + (var(--gap) * .5));
+		// 	}
+		// 	height: 100%;
+		// 	transition: transform #{$dur}s ease-in-out;
+		// 	z-index: 0;
+		// }
 	}
 	// label 
 	.nabidka-tabs--switch {
-		display: flex;
-		flex-grow: 1;
-		justify-content: center;
-		cursor: pointer;
 		position: relative;
+		display: flex;
+		align-items: center;
+		flex-grow: 1;
+		justify-content: flex-end;
+		height: calc(.75em + .75em + (#{$fz-PLAIN} * 1.0));
+// background-color: pink;
+		cursor: pointer;
 		z-index: 2;
+		position: relative;
+		top: calc(var(--pad-T) * .5);
+		&:nth-of-type(2) {
+			justify-content: flex-start;
+		}
 	}
 
 	.nabidka-tabs--content {
@@ -51,7 +62,6 @@
 	}
 	.nabidka-tabs--content_drinks > *,
 	.nabidka-tabs--content_dishes > * {
-		// transition: opacity $global-transistion-duration #{$dur}s ease-in-out;
 		transition:
 			max-height 0 0 ease-none,
 			opacity $global-transistion-duration #{$dur}s ease-in-out;
@@ -59,17 +69,14 @@
 	.nabidka-tabs--radio_1:checked {
 		& ~ nav::after {
 			transform: translateX(0);
-			// width: auto;
-			// flex-grow: .75;
 		}
 		& ~ nav .nabidka-tabs--switch_1 {
 			color: var(--HM-gray1);
 		}
 		& ~ nav .nabidka-tabs--switch_2 {
-			color: var(--HM-orange);
+			color: var(--annav-sand);
 		}
 		& ~ .nabidka-tabs--content_drinks {
-			// display: block;
 			opacity: 1;
 			max-height: initial;
 			> * {
@@ -78,7 +85,6 @@
 			}
 		}
 		& ~ .nabidka-tabs--content_dishes {
-			// display: none;
 			opacity: 0;
 			max-height: 0;
 			margin-top: 0;
@@ -94,16 +100,14 @@
 			@include mq(mq-land) {
 				transform: translateX(calc(100% - (var(--gap) * .25)));
 			}
-			// flex-grow: 1;
 		}
 		& ~ nav .nabidka-tabs--switch_1 {
-			color: var(--HM-orange);
+			color: var(--annav-sand);
 		}
 		& ~ nav .nabidka-tabs--switch_2 {
 			color: var(--HM-gray1);
 		}
 		& ~ .nabidka-tabs--content_drinks {
-			// display: none;
 			opacity: 0;
 			max-height: 0;
 			margin-top: 0;
@@ -113,7 +117,6 @@
 			}
 		}
 		& ~ .nabidka-tabs--content_dishes {
-			// display: block;
 			opacity: 1;
 			max-height: initial;
 			> * {

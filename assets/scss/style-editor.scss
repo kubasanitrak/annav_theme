@@ -70,3 +70,13 @@ html :where(.editor-styles-wrapper) {
     &--contact {
     }
 }
+
+.section-header_bgr {
+    video {
+        max-width: 100%;
+    }
+}
+.abs-link {
+    display: none;
+    pointer-events: none;
+}

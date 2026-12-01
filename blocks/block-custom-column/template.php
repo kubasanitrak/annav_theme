@@ -17,6 +17,8 @@
     $insetRight  = (int) get_field( 'inset_right' );
     $insetBottom = (int) get_field( 'inset_bottom' );
     $insetLeft   = (int) get_field( 'inset_left' );
+    $IS_LINK   = get_field( 'is_link' );
+    $PROJECT_LINK   = get_field( 'link_to_project' );
 
     if ( $isFullWidth ) :
         $CLS_W .= ' split-cols--item--width_100';
@@ -111,14 +113,14 @@
                                     data-srcset="<?php echo esc_attr( $img_srcset ); ?>"
                                     data-src="<?php echo esc_url( $img_src ); ?>"
                                     data-sizes="auto" alt="">
-                <?php else : ?>
-                        <div class="split-cols--item---img_container">
-                            <img class="lazyload"
-                                data-srcset="<?php echo esc_attr( $img_srcset ); ?>"
-                                data-src="<?php echo esc_url( $img_src ); ?>"
-                                data-sizes="auto" alt="">
-                <?php endif; ?>
-                <?php if ( $itemCAPTION || $itemCAPTION2 ) : ?>
+                        <?php else : ?>
+                            <div class="split-cols--item---img_container">
+                                <img class="lazyload"
+                                    data-srcset="<?php echo esc_attr( $img_srcset ); ?>"
+                                    data-src="<?php echo esc_url( $img_src ); ?>"
+                                    data-sizes="auto" alt="">
+                        <?php endif; ?>
+                        <?php if ( $itemCAPTION || $itemCAPTION2 ) : ?>
                                 <div class="split-cols--item---caption">
                                     <?php if ( $itemCAPTION ) : ?>
                                         <p class="plain split-cols--item---caption_txt"><?php echo esc_html( $itemCAPTION ); ?></p>
@@ -127,7 +129,10 @@
                                         <p class="plain split-cols--item---caption_txt"><?php echo esc_html( $itemCAPTION2 ); ?></p>
                                     <?php endif; ?>
                                 </div>
-                <?php endif; ?>
+                        <?php endif; ?>
+                        <?php if($IS_LINK && $PROJECT_LINK) : ?>
+                            <a href="<?php echo esc_url($PROJECT_LINK); ?>" class="abs-link split-cols--item---link"></a>
+                        <?php endif; ?>
                             </div>
                 <?php
                     endforeach;

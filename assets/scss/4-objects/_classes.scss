@@ -172,6 +172,23 @@
 		}
 	}
 }
+.mar-B {
+	margin-bottom: calc(var(--pad-T) * 2.0);
+	margin-block-end: calc(var(--pad-T) * 2.0);
+	@for $i from 1 through 6 {
+		&-#{$i} {
+			margin-bottom: calc(var(--pad-T) * 1.0 * #{$i});
+			margin-block-end: calc(var(--pad-T) * 1.0 * #{$i});
+		}
+		&-#{$i}neg {
+			@include mq(mq-land) {
+				margin-bottom: calc(var(--pad-T) * -1.0 * #{$i});
+				margin-block-end: calc(var(--pad-T) * -1.0 * #{$i});
+			}
+		}
+	}
+}
+
 .pad-L {
 	padding-left: calc(var(--pad-R));
 }

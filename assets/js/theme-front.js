@@ -120,12 +120,97 @@
 		});
 	}
 
+	const clipAwaitingImage = new WeakSet();
+
+	function clipImageSettled(img) {
+		return img.classList.contains('lazyloaded') && img.complete && img.naturalWidth > 0;
+	}
+
+	function ensureClipImageLoading(img) {
+		if (img.getAttribute('src') || img.classList.contains('lazyloaded')) {
+			return;
+		}
+
+		if (img.dataset.srcset) {
+			img.setAttribute('srcset', img.dataset.srcset);
+		}
+
+		if (img.dataset.src) {
+			img.setAttribute('src', img.dataset.src);
+		}
+
+		if (img.dataset.sizes === 'auto') {
+			const width = img.clientWidth;
+			img.setAttribute('sizes', width ? width + 'px' : '100vw');
+		}
+
+		img.classList.remove('lazyload');
+		img.classList.add('lazyloaded');
+	}
+
+	function revealClipWhenReady(target) {
+		if (target.classList.contains('inView') || clipAwaitingImage.has(target)) {
+			return;
+		}
+
+		const imgs = Array.from(
+			target.querySelectorAll('.split-cols--item---img_container img')
+		);
+
+		if (!imgs.length) {
+			target.classList.add('inView');
+			return;
+		}
+
+		clipAwaitingImage.add(target);
+		let remaining = imgs.length;
+		let revealed = false;
+		const done = function () {
+			remaining -= 1;
+			if (!revealed && remaining <= 0) {
+				revealed = true;
+				target.classList.add('inView');
+				target.querySelectorAll('.split-cols--item---img_container').forEach(function (box) {
+					releaseClip(box, 2200);
+				});
+			}
+		};
+
+		imgs.forEach(function (img) {
+			if (clipImageSettled(img)) {
+				done();
+				return;
+			}
+
+			let settled = false;
+			const finish = function () {
+				if (settled) {
+					return;
+				}
+				settled = true;
+				done();
+			};
+
+			img.addEventListener('load', finish, { once: true });
+			img.addEventListener('error', finish, { once: true });
+			ensureClipImageLoading(img);
+
+			if (img.complete) {
+				finish();
+			}
+		});
+	}
+
 	function setupIntersectionObserver() {
 		const observer = new IntersectionObserver(
 			function (entries) {
 				entries.forEach(function (entry) {
 					if (entry.intersectionRatio > 0.18) {
-						entry.target.classList.add('inView');
+						if (entry.target.classList.contains('scroll-trigger--clip')) {
+							revealClipWhenReady(entry.target);
+						} else {
+							entry.target.classList.add('inView');
+						}
 					} /* else {
 						entry.target.classList.remove('inView');
 					} */
@@ -236,8 +321,61 @@ console.log("playing video");
 		wrapper.classList.add('is-desktop');
 	}
 
+	function releaseClip(box, delay) {
+		let released = false;
+		const release = function () {
+			if (released) {
+				return;
+			}
+			released = true;
+			box.style.clipPath = 'none';
+			const hero = box.closest('.section-hero');
+			if (hero) {
+				hero.classList.add('is-shown');
+			}
+		};
+
+		box.addEventListener('transitionend', function (event) {
+			if (event.propertyName === 'clip-path') {
+				release();
+			}
+		});
+		setTimeout(release, delay);
+	}
+
+	function revealHeroes() {
+		document.querySelectorAll('.section-hero').forEach(function (hero) {
+			const box = hero.querySelector('.split-cols--item---img_container');
+			if (!box || hero.classList.contains('is-armed')) {
+				return;
+			}
+
+			const img = box.querySelector('img');
+			const start = function () {
+				hero.classList.add('is-armed');
+				void box.offsetWidth;
+				requestAnimationFrame(function () {
+					hero.classList.add('is-revealed');
+					releaseClip(box, 1300);
+				});
+			};
+
+			if (img && !(img.complete && img.naturalWidth > 0 && img.offsetHeight > 0)) {
+				img.addEventListener('load', function () {
+					requestAnimationFrame(start);
+				}, { once: true });
+				ensureClipImageLoading(img);
+				return;
+			}
+
+			start();
+		});
+	}
+
 	function docLoaded() {
 		window.removeEventListener('load', docLoaded);
+
+		revealHeroes();
 
 		if (wrapper.classList.contains('loading')) {
 			wrapper.classList.remove('loading');

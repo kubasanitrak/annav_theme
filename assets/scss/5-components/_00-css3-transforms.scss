@@ -145,6 +145,7 @@
 			fill: var(--annav-blue);
 		}
 	}
+
 	
 	.scroll-trigger {
 
@@ -160,28 +161,30 @@
 			> *:nth-of-type(3) {
 				--stagger-int: .75;
 			}
-			img {
-				transform: scale( 1.04 );
-				clip-path: inset( calc(var(--pad-T) * 1.2) 0 calc(var(--pad-T) * 1.2) 0 );
-				opacity: 0;
-				// transition:
-				// 	clip-path $scroll-transistion-duration 0.0s ease-in-out,
-				// 	transform $scroll-transistion-duration 0.0s ease-in-out;
-				transition:
-					opacity #{$base-T}s 0.0s ease-in-out,
-					clip-path #{$scroll-transistion-duration}s 0.0s ease-in-out,
-					transform #{$scroll-transistion-duration}s 0.0s ease-in-out;
+			.split-cols--item---img_container {
+				clip-path: inset(calc(var(--pad-T) * 1.2) 0px calc(var(--pad-T) * 1.2) 0px);
+				transition: clip-path #{$scroll-transistion-duration}s 0.0s ease-in-out;
+				img {
+					transform: scale( 1.04 );
+					opacity: 0;
+					transition:
+						opacity #{$base-T}s 0.0s ease-in-out,
+						transform #{$scroll-transistion-duration}s 0.0s ease-in-out;
+				}
 			}
 			.split-cols--item---caption {
 				opacity: 0;
 				transition: opacity #{$base-T}s 0.0s ease-in-out;
 			}
 			&.inView {
-				img {
-					opacity: 1;
-					transform: scale( 1.00 );
-					clip-path: inset(0 0 0 0);
+				.split-cols--item---img_container {
+					clip-path: inset(0px 0px 0px 0px);
 					transition-delay: calc(var(--stagger-int) * 1.0s);
+					img {
+						opacity: 1;
+						transform: scale( 1.00 );
+						transition-delay: calc(var(--stagger-int) * 1.0s);
+					}
 				}
 				.split-cols--item---caption {
 					opacity: 1;
@@ -336,6 +339,34 @@
 			// 	opacity		$intro-t	0.0s	ease-in-out,
 			// 	// transform	$intro-t*3	0.0s	$cubic4;
 			// 	font-variation-settings 650ms $intro-t*3 ease-in-out;
+		}
+	}
+
+	.section-hero {
+		.split-cols--item---img_container {
+			img {
+				transform: scale( 1.04 );
+				transition: transform #{$scroll-transistion-duration}s 0.0s ease-in-out;
+			}
+		}
+		&.is-armed {
+			.split-cols--item---img_container {
+				clip-path: inset(calc(var(--pad-T) * 1.2) 0px calc(var(--pad-T) * 1.2) 0px);
+				transition: clip-path #{$scroll-transistion-duration}s 0.0s ease-in-out;
+			}
+		}
+		&.is-armed.is-revealed {
+			.split-cols--item---img_container {
+				clip-path: inset(0px 0px 0px 0px);
+				img {
+					transform: scale( 1.00 );
+				}
+			}
+		}
+		&.is-armed.is-revealed.is-shown {
+			.split-cols--item---img_container {
+				clip-path: none;
+			}
 		}
 	}
 

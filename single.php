@@ -16,26 +16,16 @@ get_header(); ?>
 </style>
 
 <!-- PAGE CONTENT -->
-<?php #get_template_part( 'template-parts/logo', 'top' ); ?>
 
-<!-- <div class="content-container"> -->
-		<?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?>
-			<!-- <div class="page-title-container"> -->
-				<!-- <h1 class="page-title caps"> -->
-					<!-- <?php #the_title(); ?> -->
-					<?php #echo get_field('one_off_date'); ?>
-				<!-- </h1> -->
-			<!-- </div> -->
-			<!-- <div class="content"> -->
-				<?php the_content(); ?>
-				<?php 
-				?>
-			<!-- </div> -->
-		<?php endwhile; endif; ?>
+	<?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?>
 
-<!-- </div>  -->
-<!-- END CONTENT -->
+			
 
-<!-- MENU + SOCIAL LINKS -->
+			<?php the_content(); ?>
+		
+	<?php endwhile; endif; ?>
+
+
+
 	<?php get_footer(); ?>
 

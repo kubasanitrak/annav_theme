@@ -296,3 +296,43 @@ function annav_login_myaccount_shortcode( $atts ) {
 }
 add_shortcode( 'login_myaccount_link', 'annav_login_myaccount_shortcode' );
 
+
+
+if (!function_exists('getAcfLabelByName')) {
+
+	function getAcfLabelByName($fieldName = null) {
+
+	    if (empty($fieldName)) {
+	        return 'No field name specified';
+	    }
+
+	    // set a default in case there's an exception
+
+	    $fieldLabel = 'Not Found';
+
+	    try {
+
+	        global $wpdb;
+
+	        $tableName = "{$wpdb->prefix}posts";
+
+	        $labelReturned = $wpdb->get_var( $wpdb->prepare( "SELECT post_title FROM $tableName 
+	        WHERE post_type = %s AND post_excerpt = %s", 'acf-field', $fieldName ));
+
+	        // grab the post_title from the result
+
+	        $fieldLabel = !empty($labelReturned) ? $labelReturned : 'Not Found';
+
+	    } catch (Exception $e) {
+	        
+	        $error = $e->getMessage();
+
+	        error_log("There was an exception finding the ACF field label by name with the message $error");
+
+	        
+	    }
+
+	    return $fieldLabel;
+
+	}
+}

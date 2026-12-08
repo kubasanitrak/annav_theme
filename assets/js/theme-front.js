@@ -42,7 +42,6 @@
 	const scrollLink = document.getElementById('scrolllinkID');
 	const navSwitches = document.querySelectorAll('.nav-switch');
 	const preventDefaultLinks = document.querySelectorAll('.prevent-default');
-	const observedItems = document.querySelectorAll('.scroll-trigger');
 
 	if (!wrapper) {
 		return;
@@ -120,109 +119,64 @@
 		});
 	}
 
-	const clipAwaitingImage = new WeakSet();
+	const CLIP_IMG = '.split-cols--item---img_container img';
+	const CLIP_IMG_TIMEOUT = 3000;
 
-	function clipImageSettled(img) {
-		return img.classList.contains('lazyloaded') && img.complete && img.naturalWidth > 0;
-	}
-
-	function ensureClipImageLoading(img) {
-		if (img.getAttribute('src') || img.classList.contains('lazyloaded')) {
-			return;
+	// Resolve once every clip image is decoded (or failed), so the reveal never
+	// plays over an empty box. The timeout covers images that never load,
+	// e.g. a lazy image inside a display:none parent.
+	function clipImagesReady(target) {
+		if (!target.matches('.scroll-trigger--clip, .section-hero')) {
+			return Promise.resolve();
 		}
 
-		if (img.dataset.srcset) {
-			img.setAttribute('srcset', img.dataset.srcset);
-		}
-
-		if (img.dataset.src) {
-			img.setAttribute('src', img.dataset.src);
-		}
-
-		if (img.dataset.sizes === 'auto') {
-			const width = img.clientWidth;
-			img.setAttribute('sizes', width ? width + 'px' : '100vw');
-		}
-
-		img.classList.remove('lazyload');
-		img.classList.add('lazyloaded');
-	}
-
-	function revealClipWhenReady(target) {
-		if (target.classList.contains('inView') || clipAwaitingImage.has(target)) {
-			return;
-		}
-
-		const imgs = Array.from(
-			target.querySelectorAll('.split-cols--item---img_container img')
-		);
-
+		const imgs = target.querySelectorAll(CLIP_IMG);
 		if (!imgs.length) {
-			target.classList.add('inView');
-			return;
+			return Promise.resolve();
 		}
 
-		clipAwaitingImage.add(target);
-		let remaining = imgs.length;
-		let revealed = false;
-		const done = function () {
-			remaining -= 1;
-			if (!revealed && remaining <= 0) {
-				revealed = true;
-				target.classList.add('inView');
-				target.querySelectorAll('.split-cols--item---img_container').forEach(function (box) {
-					releaseClip(box, 2200);
-				});
-			}
-		};
+		const decoded = Promise.all(
+			Array.from(imgs, function (img) {
+				return img.decode().catch(function () {});
+			})
+		);
+		const timeout = new Promise(function (resolve) {
+			setTimeout(resolve, CLIP_IMG_TIMEOUT);
+		});
 
-		imgs.forEach(function (img) {
-			if (clipImageSettled(img)) {
-				done();
-				return;
-			}
+		return Promise.race([decoded, timeout]);
+	}
 
-			let settled = false;
-			const finish = function () {
-				if (settled) {
-					return;
-				}
-				settled = true;
-				done();
-			};
-
-			img.addEventListener('load', finish, { once: true });
-			img.addEventListener('error', finish, { once: true });
-			ensureClipImageLoading(img);
-
-			if (img.complete) {
-				finish();
-			}
+	function reveal(target) {
+		clipImagesReady(target).then(function () {
+			target.classList.add('inView');
 		});
 	}
 
+	// One-shot: an item is revealed the first time it enters the viewport
+	// (minus the bottom 15%), then is no longer observed.
 	function setupIntersectionObserver() {
+		const items = document.querySelectorAll('.scroll-trigger, .section-hero');
+
+		if (!('IntersectionObserver' in window)) {
+			items.forEach(reveal);
+			return;
+		}
+
 		const observer = new IntersectionObserver(
 			function (entries) {
 				entries.forEach(function (entry) {
-					if (entry.intersectionRatio > 0.18) {
-						if (entry.target.classList.contains('scroll-trigger--clip')) {
-							revealClipWhenReady(entry.target);
-						} else {
-							entry.target.classList.add('inView');
-						}
-					} /* else {
-						entry.target.classList.remove('inView');
-					} */
+					if (!entry.isIntersecting) {
+						return;
+					}
+					observer.unobserve(entry.target);
+					reveal(entry.target);
 				});
 			},
-			{
-				rootMargin: '-50% 0px -15% 0px',
-				threshold: [0, 0.23, 0.5, 0.75, 1],
-			}
+			{ rootMargin: '0px 0px -15% 0px' }
 		);
 
-		observedItems.forEach(function (item) {
+		items.forEach(function (item) {
 			observer.observe(item);
 		});
 	}
@@ -321,70 +275,12 @@ console.log("playing video");
 		wrapper.classList.add('is-desktop');
 	}
 
-	function releaseClip(box, delay) {
-		let released = false;
-		const release = function () {
-			if (released) {
-				return;
-			}
-			released = true;
-			box.style.clipPath = 'none';
-			const hero = box.closest('.section-hero');
-			if (hero) {
-				hero.classList.add('is-shown');
-			}
-		};
-
-		box.addEventListener('transitionend', function (event) {
-			if (event.propertyName === 'clip-path') {
-				release();
-			}
-		});
-		setTimeout(release, delay);
-	}
-
-	function revealHeroes() {
-		document.querySelectorAll('.section-hero').forEach(function (hero) {
-			const box = hero.querySelector('.split-cols--item---img_container');
-			if (!box || hero.classList.contains('is-armed')) {
-				return;
-			}
-
-			const img = box.querySelector('img');
-			const start = function () {
-				hero.classList.add('is-armed');
-				void box.offsetWidth;
-				requestAnimationFrame(function () {
-					hero.classList.add('is-revealed');
-					releaseClip(box, 1300);
-				});
-			};
-
-			if (img && !(img.complete && img.naturalWidth > 0 && img.offsetHeight > 0)) {
-				img.addEventListener('load', function () {
-					requestAnimationFrame(start);
-				}, { once: true });
-				ensureClipImageLoading(img);
-				return;
-			}
-
-			start();
-		});
-	}
-
 	function docLoaded() {
 		window.removeEventListener('load', docLoaded);
-
-		revealHeroes();
 
 		if (wrapper.classList.contains('loading')) {
 			wrapper.classList.remove('loading');
 			wrapper.classList.add('loaded');
-		}
-
-		if (window.IntersectionObserver) {
-			setupIntersectionObserver();
-			document.body.classList.add('io-supported');
 		}
 
 		winH = window.innerHeight;
@@ -394,6 +290,11 @@ console.log("playing video");
 		setStickyOffsetVariables();
 		loadVideoSrc();
 	}
+
+	// Reveals start right away (this script is in the footer, the DOM is parsed);
+	// they wait per section for their own images, not for the whole page.
+	setupIntersectionObserver();
+	document.body.classList.add('io-supported');
 
 	window.addEventListener('load', docLoaded);
 

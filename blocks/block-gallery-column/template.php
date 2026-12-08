@@ -57,15 +57,11 @@
                                 
                                 // $IMG_ID = get_sub_field('gallery_img');
                                 $IMG_ID = $imgOBJ['ID'];
-                                $img_src = wp_get_attachment_image_url( $IMG_ID, 'medium' );
                                 $img_lightbox_src = wp_get_attachment_image_url( $IMG_ID, 'full' );
-                                $img_srcset = wp_get_attachment_image_srcset( $IMG_ID, 'full' );
-                                
-
     ?>
                                 <!-- GALLERY IMG ITEM -->
-                                <div class="gallery-grid--item " style="<?php echo esc_attr( $style ); ?>">         
-                                    <img class="lazyload lightbox" data-gallery="<?php echo esc_attr( $img_lightbox_src ); ?>" data-sizes="auto" data-srcset="<?php echo esc_attr( $img_srcset ); ?>" data-src="<?php echo esc_url( $img_src ); ?>" alt="">
+                                <div class="gallery-grid--item " style="<?php echo esc_attr( $style ); ?>">
+                                    <?php echo wp_get_attachment_image( $IMG_ID, $size, false, array( 'class' => 'lightbox', 'data-gallery' => $img_lightbox_src, 'alt' => '' ) ); ?>
                                 </div>
                                 <!-- END GALLERY IMG ITEM -->
     <?php
@@ -86,13 +82,11 @@
             $style = "--ratio: " . $img_W . "/" . $img_H;
 
             $IMG_ID_Single = $imgOBJ_Single['ID'];
-            $img_src = wp_get_attachment_image_url( $IMG_ID_Single, 'medium' );
             $img_lightbox_src = wp_get_attachment_image_url( $IMG_ID_Single, 'full' );
-            $img_srcset = wp_get_attachment_image_srcset( $IMG_ID_Single, 'full' );
     ?>
-            
-            <div class="gallery-grid--item " style="<?php echo esc_attr( $style ); ?>">         
-                <img class="lazyload lightbox" data-gallery="<?php echo esc_attr( $img_lightbox_src ); ?>" data-sizes="auto" data-srcset="<?php echo esc_attr( $img_srcset ); ?>" data-src="<?php echo esc_url( $img_src ); ?>" alt="">
+
+            <div class="gallery-grid--item " style="<?php echo esc_attr( $style ); ?>">
+                <?php echo wp_get_attachment_image( $IMG_ID_Single, $size, false, array( 'class' => 'lightbox', 'data-gallery' => $img_lightbox_src, 'alt' => '' ) ); ?>
             </div>
 
     <?php

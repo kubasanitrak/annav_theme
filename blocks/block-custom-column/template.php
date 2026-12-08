@@ -92,15 +92,22 @@
                         $min_ratio = min( $ratio_arr );
                     endif;
 
+                    // Rendered width of the column, so the browser can pick a fitting
+                    // srcset candidate. Columns stack full width in portrait and take
+                    // width_perc in landscape (see .split-cols--item--width_* in style.scss).
+                    // "auto" lets lazy images use their laid-out width; browsers skip it
+                    // for eager images and fall back to the media list.
+                    $col_vw    = ( $isFullWidth || empty( $customWidth ) ) ? 100 : intval( $customWidth );
+                    $img_sizes = ( $col_vw < 100 )
+                        ? sprintf( 'auto, (orientation: landscape) %dvw, 100vw', $col_vw )
+                        : 'auto, 100vw';
+
                     foreach ( $IMGS as $row ) :
                         $imgOBJ = $row['column_img_item'];
                         if ( empty( $imgOBJ ) ) {
                             break;
                         }
                         $image_ID = $imgOBJ['ID'];
-
-                        $img_src    = wp_get_attachment_image_url( $image_ID, 'medium' );
-                        $img_srcset = wp_get_attachment_image_srcset( $image_ID, 'full' );
 
                         $itemCAPTION  = $row['img_caption'];
                         $itemCAPTION2 = $row['img_caption2'];
@@ -109,16 +116,31 @@
                             $style = '--img-aspect-ratio: ' . $min_ratio;
                 ?>
                             <div class="carousel-cell carousel-img--item" style="<?php echo esc_attr( $style ); ?>">
-                                <img class="carousel-img--item_img lazyload"
-                                    data-srcset="<?php echo esc_attr( $img_srcset ); ?>"
-                                    data-src="<?php echo esc_url( $img_src ); ?>"
-                                    data-sizes="auto" alt="">
+                                <?php
+                                    echo wp_get_attachment_image(
+                                        $image_ID,
+                                        'large',
+                                        false,
+                                        array(
+                                            'class' => 'carousel-img--item_img',
+                                            'sizes' => $img_sizes,
+                                            'alt'   => '',
+                                        )
+                                    );
+                                ?>
                         <?php else : ?>
                             <div class="split-cols--item---img_container">
-                                <img class="lazyload"
-                                    data-srcset="<?php echo esc_attr( $img_srcset ); ?>"
-                                    data-src="<?php echo esc_url( $img_src ); ?>"
-                                    data-sizes="auto" alt="">
+                                <?php
+                                    echo wp_get_attachment_image(
+                                        $image_ID,
+                                        'large',
+                                        false,
+                                        array(
+                                            'sizes' => $img_sizes,
+                                            'alt'   => '',
+                                        )
+                                    );
+                                ?>
                         <?php endif; ?>
                         <?php if ( $itemCAPTION || $itemCAPTION2 ) : ?>
                                 <div class="split-cols--item---caption">

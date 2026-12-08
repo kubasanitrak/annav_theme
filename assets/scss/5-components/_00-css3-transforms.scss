@@ -1,3 +1,24 @@
+/* CLIP-PATH REVEAL */
+
+// Hidden state of a .split-cols--item---img_container before it is revealed.
+$clip-hidden: inset(calc(var(--pad-T) * 1.2) 0px calc(var(--pad-T) * 1.2) 0px);
+
+@keyframes clip-reveal {
+	from { clip-path: $clip-hidden; }
+	to   { clip-path: inset(0px); }
+}
+
+// Revealed state. The resting value is clip-path: none, so once the keyframes
+// finish nothing clips the box any more (no JS needed to release it).
+// fill-mode "backwards" holds the hidden frame during the stagger delay.
+@mixin clip-reveal {
+	clip-path: none;
+	animation: clip-reveal #{$scroll-transistion-duration}s ease-in-out calc(var(--stagger-int, 0) * 1.0s) backwards;
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}
+
 /* MENU RELATED TRANSITIONS */
 
 .header {
@@ -145,14 +166,17 @@
 				--stagger-int: .75;
 			}
 			.split-cols--item---img_container {
-				clip-path: inset(calc(var(--pad-T) * 1.2) 0px calc(var(--pad-T) * 1.2) 0px);
-				transition: clip-path #{$scroll-transistion-duration}s 0.0s ease-in-out;
+				clip-path: $clip-hidden;
 				img {
 					transform: scale( 1.04 );
 					opacity: 0;
 					transition:
 						opacity #{$base-T}s 0.0s ease-in-out,
 						transform #{$scroll-transistion-duration}s 0.0s ease-in-out;
+					@media (prefers-reduced-motion: reduce) {
+						transform: none;
+						transition: opacity #{$base-T}s 0.0s ease-in-out;
+					}
 				}
 			}
 			.split-cols--item---caption {
@@ -161,12 +185,11 @@
 			}
 			&.inView {
 				.split-cols--item---img_container {
-					clip-path: inset(0px 0px 0px 0px);
-					transition-delay: calc(var(--stagger-int) * 1.0s);
+					@include clip-reveal;
 					img {
 						opacity: 1;
 						transform: scale( 1.00 );
-						transition-delay: calc(var(--stagger-int) * 1.0s);
+						transition-delay: calc(var(--stagger-int, 0) * 1.0s);
 					}
 				}
 				.split-cols--item---caption {
@@ -285,30 +308,27 @@
 		}
 	}
 
+	// Hero: same reveal as .scroll-trigger--clip, without the image fade.
+	// theme-front.js observes .section-hero too; it is on screen at load,
+	// so it gets .inView as soon as its images are decoded.
 	.section-hero {
 		.split-cols--item---img_container {
+			clip-path: $clip-hidden;
 			img {
 				transform: scale( 1.04 );
 				transition: transform #{$scroll-transistion-duration}s 0.0s ease-in-out;
-			}
-		}
-		&.is-armed {
-			.split-cols--item---img_container {
-				clip-path: inset(calc(var(--pad-T) * 1.2) 0px calc(var(--pad-T) * 1.2) 0px);
-				transition: clip-path #{$scroll-transistion-duration}s 0.0s ease-in-out;
-			}
-		}
-		&.is-armed.is-revealed {
-			.split-cols--item---img_container {
-				clip-path: inset(0px 0px 0px 0px);
-				img {
-					transform: scale( 1.00 );
+				@media (prefers-reduced-motion: reduce) {
+					transform: none;
+					transition: none;
 				}
 			}
 		}
-		&.is-armed.is-revealed.is-shown {
+		&.inView {
 			.split-cols--item---img_container {
-				clip-path: none;
+				@include clip-reveal;
+				img {
+					transform: scale( 1.00 );
+				}
 			}
 		}
 	}

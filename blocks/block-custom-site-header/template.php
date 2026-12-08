@@ -94,20 +94,12 @@
             
             if($IMG_PORT) :
                 $IS_LANDSCAPE = ' landscape-only ';
-                $portrait_img_src = wp_get_attachment_image_url( $IMG_PORT, 'medium' );
-                $portrait_img_srcset = wp_get_attachment_image_srcset( $IMG_PORT, 'full' );
-    ?>
-                <img class="full-bgr--img lazyload portrait-only" data-srcset="<?php echo esc_attr( $portrait_img_srcset ); ?>" data-src="<?php echo esc_url( $portrait_img_src ); ?>" data-sizes="auto" alt="">
-    <?php
+                echo wp_get_attachment_image( $IMG_PORT, 'full', false, array( 'class' => 'full-bgr--img portrait-only', 'sizes' => '100vw', 'alt' => '' ) );
             endif;
 
             if($IMG_LAND) :
-                $landscape_img_src = wp_get_attachment_image_url( $IMG_LAND, 'medium' );
-                $landscape_img_srcset = wp_get_attachment_image_srcset( $IMG_LAND, 'full' );
-    ?>
-                <img class="full-bgr--img lazyload <?php echo esc_attr( $IS_LANDSCAPE ); ?>" data-srcset="<?php echo esc_attr( $landscape_img_srcset ); ?>" data-src="<?php echo esc_url( $landscape_img_src ); ?>" data-sizes="auto" alt="">
-            
-<?php 
+                echo wp_get_attachment_image( $IMG_LAND, 'full', false, array( 'class' => trim( 'full-bgr--img ' . $IS_LANDSCAPE ), 'sizes' => '100vw', 'alt' => '' ) );
+
             endif;
     endif;
 ?>

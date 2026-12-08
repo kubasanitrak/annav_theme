@@ -52,9 +52,10 @@ html :where(.editor-styles-wrapper) {
 }
 
 
-/* Preview images get a real src in the editor (see theme-assets.php).
+/* Theme blocks print images with wp_get_attachment_image (width/height attrs).
    Keep them inside the column instead of at their file size. */
-.editor-styles-wrapper img.lazyloaded {
+.editor-styles-wrapper img.attachment-large,
+.editor-styles-wrapper img.attachment-full {
     display: block;
     max-width: 100%;
     height: auto;

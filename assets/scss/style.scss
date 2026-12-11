@@ -696,13 +696,13 @@ html {
 		}
 		&--location {
 			@include mq(mq-land) {
-				flex-basis: auto;
+				flex-basis: 11ch;
 				flex-grow: .25;
 			}
 		}
 		&--year {
 			@include mq(mq-land) {
-				flex-basis: 0%;
+				flex-basis: 4ch;
 				flex-grow: 0;
 			}
 		}

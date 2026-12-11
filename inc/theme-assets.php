@@ -193,3 +193,26 @@ function annav_enqueue_editor_canvas_styles() {
 	annav_enqueue_editor_styles();
 }
 add_action( 'enqueue_block_assets', 'annav_enqueue_editor_canvas_styles' );
+
+/**
+ * Friendly Admin custom dashboard (wp-admin/index.php) only.
+ *
+ * The plugin enqueues 'fa-admin' on this screen only when its custom dashboard
+ * replaces the default one for the current user, so follow that decision.
+ * Runs after the plugin's own callback (priority 10).
+ *
+ * @param string $hook_suffix Current admin page.
+ */
+function annav_enqueue_admin_dashboard_styles( $hook_suffix ) {
+	if ( 'index.php' !== $hook_suffix || ! wp_style_is( 'fa-admin', 'enqueued' ) ) {
+		return;
+	}
+
+	wp_enqueue_style(
+		'annav_admin-dashboard',
+		get_template_directory_uri() . '/assets/css/admin-dashboard.css',
+		array( 'fa-admin' ),
+		annav_asset_version( '/assets/css/admin-dashboard.css' )
+	);
+}
+add_action( 'admin_enqueue_scripts', 'annav_enqueue_admin_dashboard_styles', 20 );

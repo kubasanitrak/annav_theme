@@ -1,0 +1,26 @@
+{
+    "key": "ui_options_page_6b1c42187f364",
+    "title": "Site Settings",
+    "active": true,
+    "menu_order": 0,
+    "page_title": "Site Settings",
+    "menu_slug": "site-settings",
+    "parent_slug": "none",
+    "advanced_configuration": 1,
+    "icon_url": "",
+    "menu_title": "AV S",
+    "position": 4,
+    "redirect": 0,
+    "description": "",
+    "menu_icon": {
+        "type": "dashicons",
+        "value": "dashicons-bank"
+    },
+    "update_button": "Aktualizace",
+    "updated_message": "Nastavení aktualizováno",
+    "capability": "edit_posts",
+    "data_storage": "options",
+    "post_id": "",
+    "autoload": 0,
+    "modified": 1797014181
+}

@@ -27,16 +27,18 @@
 
 
 	.nav-list {
-		font-size: $fz-NAV;
-		display: flex;
-		color: var(--color-contrast-high);
-		
-		flex-direction: column;
-		width: 100%;
-		@include mq(mq-land) {
-			width: auto;
-			flex-direction: row;
-			justify-content: center;
+		&, ul {
+			font-size: $fz-NAV;
+			display: flex;
+			color: var(--color-contrast-high);
+			
+			flex-direction: column;
+			width: 100%;
+			@include mq(mq-land) {
+				width: auto;
+				flex-direction: row;
+				justify-content: center;
+			}
 		}
 	
 		li {

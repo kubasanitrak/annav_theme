@@ -1,0 +1,123 @@
+@import '1-settings/_colors';
+@import '1-settings/_vars';
+@import '1-settings/_custom-ff';
+
+@import '1-tools/_mixins';
+@import '4-objects/_classes';
+@import '5-components/_08-splitcols';
+
+/* CUSTOM ADMIN DASHBOARD */
+#dashboard-widgets,
+.fa-dashboard {
+  .inside {
+    margin: 0;
+    padding: 0;
+  }
+}
+.postbox .inside {
+    .fa-dashboard {
+        // .dashboard-columns,
+        .dashboard-col-container {
+            display: flex;
+            gap: var(--gap);
+            .dashboard-col {
+                width: calc(50% - (var(--gap) * .5));
+            }
+        }
+        figure.wp-block-embed {
+            display: block;
+            margin-block: calc(var(--pad-T) * .5) calc(var(--pad-T) * 1.5);
+            margin-inline-start: 0;
+            margin-inline-end: 0;
+            padding-bottom: 56.25%;
+            position: relative;
+            iframe {
+                width: 100%;
+                max-width: 100%;
+                height: 100%;
+                position: absolute;
+                top: 0;
+                left: 0;
+
+            }
+        }
+        .dashboard-columns {
+            display: flex;
+            min-height: 40dvh;
+            padding-left: 0;
+            // gap: var(--gap);
+            // justify-content: space-between;
+
+            &--item {
+                width: calc(50% - (var(--gap) * .5));
+                padding: var(--pad-T) var(--pad-R) calc(var(--pad-T) * 1.5);
+                --color-primary: var(--gray1);
+                --color-bg: var(--annav-ivory);
+                --color-contrast-high: var(--gray1);
+                &[data-theme="dark"] {
+                    --color-primary: var(--annav-blue);
+                    --color-bg: var(--annav-sand);
+                    --color-contrast-high: var(--annav-blue);
+                    // --color-labels: var(--white);
+                    color: var(--color-primary);
+                    background-color: var(--color-bg);
+                }
+                &_R {
+                    padding-top: calc(var(--pad-T) * .5);
+                    border-left: $stroke-WIDTH solid var(--annav-sand);
+                    // }
+                }
+                &_L {}
+            }
+            &--title {
+                font-size: $fz-H1;
+                line-height: 1em;
+                color: var(--color-contrast-high);
+                text-transform: uppercase;
+                line-height: 0.95em;
+                font-family: 'FF-Title';
+                font-weight: normal;
+                font-style: normal;
+                color: var(--annav-blue);
+            }
+        }
+        .direct-link,
+        .wp-block-heading {
+            font-family: 'FF-Reg';
+            font-weight: normal;
+            font-style: normal;
+        }
+        .wp-block-heading {
+            font-size: $fz-H3;
+        }
+        .direct-link {
+            font-size: $fz-H3 !important;
+            > a {
+                text-decoration: none !important;
+                color: inherit;
+            }
+            &--container {
+                margin-bottom: calc(var(--gap) * .5);
+            }
+            &--arrow {
+                position: relative;
+                color: var(--annav-blue);
+                text-decoration: none;
+                
+                &::before {
+                    content: "";
+                    display: inline-flex;
+                    margin-right: .5em;
+                    aspect-ratio: 1;
+                    height: 0.75em;
+                    margin-bottom: 0;
+                    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 19 19'%3E%3Cpath fill='%23000A63' d='m8.902 15.236-1.033-1.033 4.65-4.65L7.87 4.9l1.033-1.033 5.684 5.684z'/%3E%3Cpath fill='%23000A63' d='M16.807 9.5a7.308 7.308 0 1 0-14.616 0 7.308 7.308 0 0 0 14.616 0m1.462 0a8.77 8.77 0 1 1-17.54 0 8.77 8.77 0 0 1 17.54 0'/%3E%3Cpath fill='%23000A63' d='M13.154 10.15h-8.77V8.689h8.77z'/%3E%3C/svg%3E%0A");
+                    background-size: 95%;
+                    background-repeat: no-repeat;
+                    // background-position: 0 0;
+                    background-position: center left;
+                }
+            }
+        }
+    }
+}

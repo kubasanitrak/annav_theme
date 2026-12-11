@@ -1,0 +1,17 @@
+{
+    "name": "acf/dashboard-columns",
+    "title": "Admin Dashboard Columns (ACF Block)",
+    "description": "Two-column dashboard row: title on the left, inner blocks on the right.",
+    "category": "formatting",
+    "icon": "columns",
+    "keywords": ["dashboard", "columns", "dashboard-columns"],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "template.php"
+    },
+    "supports": {
+        "anchor": true,
+        "jsx": true,
+        "align": false
+    }
+}

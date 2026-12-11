@@ -39,13 +39,26 @@
 	</div>
 	<div class="header-col header-col--lang">
 		<p class="plain label">Language</p>
-		<ul id="menu-langswitch-menu" class="nav-list list-none nav-lang">
+
+		<?php 
+			if ( function_exists( 'pll_the_languages' ) ) :
+				pll_the_languages(
+					array (
+					// 'show_flags'             => false,
+					// 'show_labels'            => 'names',
+						'show_wrapper'            => true,
+						'wrapper_classes' => ['nav-list', 'list-none', 'nav-list--lang'],
+					)
+				);
+			endif;
+		?>
+		<!-- <ul id="menu-langswitch-menu" class="nav-list list-none nav-lang">
 			<li id="" class="nav-lang--item nav-lang--item-1 nav-lang--item-en nav-lang--item-first menu-item">
 				<a href="#" lang="en-GB" hreflang="en-GB">English</a>
 			</li>
 			<li id="" class="nav-lang--item nav-lang--item-2 nav-lang--item-cs nav-lang--item-first menu-item">
 				<a href="#" lang="cs-CZ" hreflang="cs-CZ">Česky</a>
 			</li>
-		</ul>
+		</ul> -->
 	</div>
 </div>

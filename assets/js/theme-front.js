@@ -57,22 +57,7 @@
 		_bgVideo = document.getElementById('bgvidID');
 
 
-	function toggleSOS() {
-		if (!btnSOS) {
-			return;
-		}
 
-		const scrollTop = document.scrollingElement.scrollTop;
-		scrollDir = scrollTop > lastScrollTop ? 'down' : 'up';
-		lastScrollTop = scrollTop;
-
-		if (scrollTop > 120 && scrollDir === 'down') {
-			btnSOS.classList.add('scroll-minified');
-		}
-		if (scrollTop < 100 && scrollDir === 'up') {
-			btnSOS.classList.remove('scroll-minified');
-		}
-	}
 
 	function toggleSiteHeader(hide) {
 		if (!siteHeader) {

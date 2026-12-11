@@ -2,6 +2,7 @@
 require_once get_template_directory() . '/inc/theme-assets.php';
 require_once get_template_directory() . '/inc/acf-json.php';
 require_once get_template_directory() . '/inc/acf-field-groups.php';
+require_once get_template_directory() . '/inc/nav-menus.php';
 
 add_action( 'after_setup_theme', 'annav_theme_setup' );
 function annav_theme_setup() {

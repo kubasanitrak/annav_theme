@@ -3,6 +3,7 @@
 
 @import '1-tools/_mixins';
 @import '4-objects/_classes';
+@import '5-components/_08-splitcols';
 
 // :root {
 //     --pad-T: calc(8px + (12 - 8) * ((100vw - 320px) / (2560 - 320)));
@@ -81,3 +82,11 @@ html :where(.editor-styles-wrapper) {
     display: none;
     pointer-events: none;
 }
+
+.section-split-cols {
+    .acf-innerblocks-container {
+        display: flex;
+        gap: 1rem;
+    }
+}
+

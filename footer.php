@@ -4,33 +4,24 @@
 <div class="section scroll-trigger scroll-trigger--footer section-footer" data-theme="dark">
 	
 	<div class="section-footer--row section-footer--row_social">
-			<!-- WIDGET FOLLOW US -->
-			<?php
-				// if ( is_active_sidebar( 'followus-widget-area' ) ) :
-					// dynamic_sidebar( 'followus-widget-area' );
-				// endif;
-			?>
-			<ul class="nav-list foot-navlist foot-navlist--social list-none">
-				<li class="foot-navlist--social_item">
-					<span class="foot-navlist--social_label strong">Instagram</span>
-					<a href="" class="foot-navlist--social_link strong">annavenclovska</a>
-				</li>
-				<li class="foot-navlist--social_item">
-					<span class="foot-navlist--social_label strong">Pinterest</span>
-					<a href="" class="foot-navlist--social_link strong">annavenclovska</a>
-				</li>
-			</ul>
+		<!-- FOLLOW US -->
+		<?php
+			wp_nav_menu( array(
+				'theme_location' => 'follow-us',
+				'container' => '',
+				'menu_class' => 'nav-list foot-navlist foot-navlist--social list-none',
+			) );
+		?>
+		<!-- FOLLOW US -->
 	</div>
 
 	<div class="section-footer--row">
 		<!-- LOGO -->
-		<!-- <div class="logo-container" style="--logo-ratio: 800/212;"> -->
-			<div class="svg-container logo" id="logoID" style="--aspect-ratio:1373/603;">
-				<!-- LOGO SVG -->
-				<?php get_template_part( 'template-parts/logo_footer', 'top' ); ?>
-				<!-- LOGO SVG -->
-			</div>
-		<!-- </div> -->
+		<div class="svg-container logo" id="logoID" style="--aspect-ratio:1373/603;">
+			<!-- LOGO SVG -->
+			<?php get_template_part( 'template-parts/logo_footer', 'top' ); ?>
+			<!-- LOGO SVG -->
+		</div>
 	</div>
 
 	<div class="section-footer--row section-footer--row_contact ">
@@ -44,17 +35,37 @@
 		
 		<div class="section-footer--col">
 			<p class="plain label">Fast travel</p>
-			<p class="plain strong">Back to top</p>
+			<p class="plain strong"><a href="#wrapper-id">Back to top</a></p>
 		</div>
 
 		<div class="section-footer--col">
-			<p class="plain label">Studio</p>
-			<p class="plain strong">Klikatá 1234/5, Řevnice</p>
+			<?php
+				$studio_label = get_field('studio_label', 'option'); 
+				if($studio_label) :
+			?>
+			<p class="plain label"><?php echo $studio_label; ?></p>
+			<?php endif; ?>
+			<?php
+				$studio_address = get_field('studio_address', 'option'); 
+				if($studio_address) :
+			?>
+			<p class="plain strong"><?php echo $studio_address; ?></p>
+			<?php endif; ?>
 		</div>
 
 		<div class="section-footer--col">
-			<p class="plain label">Mail us</p>
-			<p class="plain strong"><a href="mailto:studio@annavenclovska.com" class="mailto-link strong">studio@annavenclovska.com</a></p>
+			<?php
+				$studio_mail_label = get_field('studio_email_label', 'option'); 
+				if($studio_mail_label) :
+			?>
+			<p class="plain label"><?php echo $studio_mail_label; ?></p>
+			<?php endif; ?>
+			<?php
+				$studio_mail = get_field('studio_email', 'option'); 
+				if($studio_mail) :
+			?>
+			<p class="plain strong"><a href="mailto:<?php echo $studio_mail; ?>" class="mailto-link strong"><?php echo $studio_mail; ?></a></p>
+			<?php endif; ?>
 		</div>
 		
 	</div>

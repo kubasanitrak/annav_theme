@@ -13,7 +13,8 @@
 	visibility: hidden;
 }
 .menu,
-.list-none >li {
+.list-none >li,
+.list-none li {
 	list-style: none;
 }
 
@@ -176,11 +177,11 @@
 	margin-bottom: calc(var(--pad-T) * 2.0);
 	margin-block-end: calc(var(--pad-T) * 2.0);
 	@for $i from 1 through 6 {
-		&-#{$i} {
+		&-#{$i}:not(.acf-block-component) {
 			margin-bottom: calc(var(--pad-T) * 1.0 * #{$i});
 			margin-block-end: calc(var(--pad-T) * 1.0 * #{$i});
 		}
-		&-#{$i}neg {
+		&-#{$i}neg:not(.acf-block-component) {
 			@include mq(mq-land) {
 				margin-bottom: calc(var(--pad-T) * -1.0 * #{$i});
 				margin-block-end: calc(var(--pad-T) * -1.0 * #{$i});
@@ -188,6 +189,8 @@
 		}
 	}
 }
+// block-editor-block-list__block wp-block mar-B-2neg acf-block-component acf-block-body acf-block-preview wp-block-acf-custom-section
+
 
 .pad-L {
 	padding-left: calc(var(--pad-R));

@@ -70,7 +70,7 @@ body.login.annav_login {
 
 	#login h1 {
 		// margin-bottom: calc(var(--pad-T, 1.5rem) * 1.5);
-		font-size: $fz-H1;
+		font-size: $fz-H1-MEGA;
 	}
 
 	#login h1 a,
@@ -81,23 +81,34 @@ body.login.annav_login {
 		height: auto;
 		text-indent: 0;
 		overflow: visible;
-		pointer-events: none;
+		// pointer-events: none;
 		position: relative;
-		font-size: inherit;
+		// Collapse the (hidden) site name text so it takes no space;
+		// it stays in the markup for screen readers.
+		font-size: 0;
+		line-height: 0;
+		margin: 0 0 var(--gap, 1rem);
+
+		&:focus,
+		&:focus-within,
+		&:focus-visible,
+		&:active {
+			outline: 0;
+			box-shadow: none;
+		}
 
 		&::before {
-			content: "přihlášení";
+			content: "ANNA V";
 			display: block;
-			// font-size: $fz-H1;
-			font-family: 'FF-Reg', sans-serif;
+			font-size: $fz-H1-MEGA;
+			font-family: 'FF-Title', sans-serif;
 			font-weight: normal;
 			line-height: 1em;
-			color: var(--black);
-			text-transform: lowercase;
-			position: absolute;
-			top: 0;
-			left: 50%;
-			transform: translateX(-50%);
+			color: var(--annav-blue);
+			text-transform: uppercase;
+			text-align: center;
+			position: static;
+			transform: none;
 		}
 	}
 
@@ -295,9 +306,9 @@ body.login.annav_login {
 		display: none;
 	}
 
-	.login-action-lostpassword #login h1 a::before,
-	.login-action-rp #login h1 a::before,
-	.login-action-resetpass #login h1 a::before {
+	&.login-action-lostpassword #login h1 a::before,
+	&.login-action-rp #login h1 a::before,
+	&.login-action-resetpass #login h1 a::before {
 		content: "obnovení hesla";
 		font-size: calc(36px + (60 - 36) * ((100vw - 320px) / (1920 - 320)));
 	}

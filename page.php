@@ -18,7 +18,7 @@ $PADDED_CONTENT = get_field('padded_content');
 
 ?>
 
-
+<!-- <link rel="stylesheet" id="" href="<?php #echo get_template_directory_uri(); ?>/assets/css/admin-dashboard.css" media="all"> -->
 
 <!-- PAGE CONTENT -->
 
@@ -27,8 +27,8 @@ $PADDED_CONTENT = get_field('padded_content');
 		<?php if(!is_front_page()) : ?>
 
 			<?php if($PADDED_CONTENT) : ?>
-				<!-- <div data-theme="default" class="section pad-T pad-B-3 section-nowrapper" > -->
-				<?php else: ?>
+				<div data-theme="default" class="section section-content section-full-width" >
+				<?php #else: ?>
 				<!-- <div data-theme="default" class="section section-content header-trigger" > -->
 			<?php endif; ?>
 		<?php endif; ?>
@@ -38,9 +38,9 @@ $PADDED_CONTENT = get_field('padded_content');
 
 			
 
-		<?php #if($PADDED_CONTENT) : ?>
-			<!-- </div> -->
-		<?php #endif; ?>
+		<?php if($PADDED_CONTENT) : ?>
+			</div>
+		<?php endif; ?>
 		
 	<?php endwhile; endif; ?>
 

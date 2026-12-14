@@ -21,26 +21,6 @@
 <?php
 $argType = get_field( 'loop_argument_type' );
 
-// $term_arr = get_field('category_to_list');
-// if(!empty($term_arr)):
-//     $CAT_IDS = array();
-//     $CAT_SLUGS = array();
-//     $tax_query = array();
-//     foreach ($term_arr as $term) :
-//         $CAT_NAME = esc_html( $term->name );
-//         $CAT_NAME = strtolower( $CAT_NAME );
-//         $CAT_SLUG = $term->slug;
-//         $CAT_ID = get_cat_ID ( $CAT_NAME );
-//         array_push($CAT_SLUGS, $CAT_SLUG);
-//         array_push($CAT_IDS, $CAT_ID);
-        
-//         $tax_query[] = array(
-//             'taxonomy' => 'category',
-//             'field' => 'slug',
-//             'terms' => array($CAT_SLUGS),
-//         );
-//     endforeach;
-// endif;
 
 if( $argType == "count" ) :
   $args = array(
@@ -53,7 +33,7 @@ else:
   $todisplay = get_field( 'select_projekty' );
   $args = array( 
     'post_type' => 'projekt',
-    'order' => 'ASC',
+    // 'order' => 'ASC',
     'post__in' => $todisplay
   );
 endif;
@@ -63,7 +43,7 @@ $the_query = new WP_Query( $args );
 if ( $the_query->have_posts() ) : 
 
     $markup_TAB_LIST = '';
-    $markup_TAB_ARCHIVE = '';
+    // $markup_TAB_ARCHIVE = '';
 ?>
         
 <?php 
@@ -72,16 +52,50 @@ if ( $the_query->have_posts() ) :
 
         $projekt_ID = get_the_ID();
         $projekt_TITLE = get_the_title();
-        $projekt = get_post($projekt_ID); 
         $projekt_PERMALINK = get_the_permalink( $projekt_ID, false); 
-        $featured_img_url = get_the_post_thumbnail_url($projekt, 'full') ? get_the_post_thumbnail_url($projekt, 'full') : "";
+        #$projekt = get_post($projekt_ID); 
+        #$featured_img_url = get_the_post_thumbnail_url($projekt, 'full') ? get_the_post_thumbnail_url($projekt, 'full') : "";
 
         $markup_TAB_LIST .= '<h3 class="taC"><a href="';
         $markup_TAB_LIST .= $projekt_PERMALINK;
         $markup_TAB_LIST .= '">';
         $markup_TAB_LIST .= $projekt_TITLE;
         $markup_TAB_LIST .= '</a></h3>';
-            
+    ?>
+
+    <?php
+        endwhile;
+    ?>
+<?php
+    endif;  
+    wp_reset_postdata();
+?>
+
+<?php
+$args_archive = array(
+    'post_type' => 'projekt',
+    'order' => 'ASC',
+    'posts_per_page' => -1
+);
+$archive_query = new WP_Query( $args_archive );
+
+if ( $archive_query->have_posts() ) : 
+
+    $markup_TAB_ARCHIVE = '';
+?>
+        
+<?php 
+    while ( $archive_query->have_posts() ) : 
+        $archive_query->the_post();
+
+        $projekt_ID = get_the_ID();
+        $projekt_TITLE = get_the_title();
+        $projekt = get_post($projekt_ID); 
+        $projekt_PERMALINK = get_the_permalink( $projekt_ID, false); 
+        $featured_img_url = get_the_post_thumbnail_url($projekt, 'full') ? get_the_post_thumbnail_url($projekt, 'full') : "";
+?>
+
+    <?php
         $markup_TAB_ARCHIVE .= '<div class="archive-row" data-thumb="';
         $markup_TAB_ARCHIVE .= $featured_img_url;
         $markup_TAB_ARCHIVE .= '">';
@@ -123,7 +137,11 @@ if ( $the_query->have_posts() ) :
     <?php
         endwhile;
     ?>
-                                    
+<?php 
+    endif;
+    wp_reset_postdata();
+?>
+
 <div data-theme="default"
     <?php
     echo wp_kses_data(
@@ -154,5 +172,4 @@ if ( $the_query->have_posts() ) :
     </div>
 </div>
 
-<?php else: __( 'Sorry, there are no posts to display', 'designeridetem_theme' ); ?>
-<?php endif;  ?>
+<?php #else: __( 'Sorry, there are no posts to display', 'designeridetem_theme' ); ?>

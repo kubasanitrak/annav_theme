@@ -71,8 +71,8 @@ endif;
 
 </head>
 
-<body>
-	<script> document.body.className="js";</script>
+<body <?php body_class(); ?>>
+	<script>document.body.classList.add('js');</script>
 
 	<div class="header" id="headerID" data-theme="<?php echo $DATA_THEME; ?>">
 		<!-- style="background-color: pink;" -->

@@ -126,6 +126,14 @@ function annav_enqueue_frontend_assets() {
 		true
 	);
 
+	wp_enqueue_script(
+		'annav_index-thumbs',
+		$theme_uri . '/assets/js/index-thumbs.js',
+		array(),
+		annav_asset_version( '/assets/js/index-thumbs.js' ),
+		true
+	);
+
 	if ( get_option( 'thread_comments' ) && is_singular() && comments_open() ) {
 		wp_enqueue_script( 'comment-reply' );
 	}

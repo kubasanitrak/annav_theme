@@ -56,11 +56,11 @@ if ( $the_query->have_posts() ) :
         #$projekt = get_post($projekt_ID); 
         #$featured_img_url = get_the_post_thumbnail_url($projekt, 'full') ? get_the_post_thumbnail_url($projekt, 'full') : "";
 
-        $markup_TAB_LIST .= '<h3 class="taC"><a href="';
+        $markup_TAB_LIST .= '<div class="list-row"><h3 class="taC"><a href="';
         $markup_TAB_LIST .= $projekt_PERMALINK;
         $markup_TAB_LIST .= '">';
         $markup_TAB_LIST .= $projekt_TITLE;
-        $markup_TAB_LIST .= '</a></h3>';
+        $markup_TAB_LIST .= '</a></h3></div>';
     ?>
 
     <?php
@@ -92,7 +92,7 @@ if ( $archive_query->have_posts() ) :
         $projekt_TITLE = get_the_title();
         $projekt = get_post($projekt_ID); 
         $projekt_PERMALINK = get_the_permalink( $projekt_ID, false); 
-        $featured_img_url = get_the_post_thumbnail_url($projekt, 'full') ? get_the_post_thumbnail_url($projekt, 'full') : "";
+        $featured_img_url = get_the_post_thumbnail_url($projekt, 'large') ? get_the_post_thumbnail_url($projekt, 'large') : "";
 ?>
 
     <?php

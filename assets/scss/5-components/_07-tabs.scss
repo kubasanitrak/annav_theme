@@ -59,6 +59,13 @@
 
 	.nabidka-tabs--content {
 		margin-top: var(--pad-T);
+		// overflow: hidden;
+		.list-row {
+			text-align: center;
+		}
+		h3 {
+			display: inline-block;
+		}
 	}
 	.nabidka-tabs--content_drinks > *,
 	.nabidka-tabs--content_dishes > * {
@@ -77,6 +84,7 @@
 			color: var(--annav-sand);
 		}
 		& ~ .nabidka-tabs--content_drinks {
+			z-index: 2;
 			opacity: 1;
 			max-height: initial;
 			> * {
@@ -85,12 +93,17 @@
 			}
 		}
 		& ~ .nabidka-tabs--content_dishes {
+			z-index: 0;
 			opacity: 0;
 			max-height: 0;
 			margin-top: 0;
 			> * {
 				opacity: 0;
 				max-height: 0;
+			}
+			a.archive-row--link {
+				pointer-events: auto;
+				// background: rgba(200,0,155, 0.5);
 			}
 		}
 	}
@@ -111,6 +124,7 @@
 			opacity: 0;
 			max-height: 0;
 			margin-top: 0;
+			z-index: 0;
 			> * {
 				opacity: 0;
 				max-height: 0;
@@ -119,10 +133,22 @@
 		& ~ .nabidka-tabs--content_dishes {
 			opacity: 1;
 			max-height: initial;
+			z-index: 2;
 			> * {
 				opacity: 1;
 				max-height: initial;
 			}
+			a.archive-row--link {
+				// z-index: 10;
+				pointer-events: all;
+				// background: rgba(0,153,155, 0.5);
+			}
 		}
 	}
+}
+
+.thumb-preview {
+	position: fixed;
+	width: calc((100% - (var(--gap) * 3)) / 2.5);
+	z-index: 100;
 }

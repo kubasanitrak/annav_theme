@@ -18,7 +18,6 @@ $PADDED_CONTENT = get_field('padded_content');
 
 ?>
 
-<!-- <link rel="stylesheet" id="" href="<?php #echo get_template_directory_uri(); ?>/assets/css/admin-dashboard.css" media="all"> -->
 
 <!-- PAGE CONTENT -->
 

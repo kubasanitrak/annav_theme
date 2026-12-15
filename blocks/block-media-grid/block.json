@@ -1,0 +1,21 @@
+{
+    "name": "acf/media-grid",
+    "title": "Media Grid (ACF block)",
+    "description": "Grid of media mentions – thumbnail, article title, outlet. Click opens the detail with the full image and article link.",
+    "category": "formatting",
+    "icon": "<svg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'><path d='M1 2h8v6H1V2Zm10 0h8v6h-8V2ZM1 11h8v6H1v-6Zm10 0h8v6h-8v-6Z'/></svg>",
+    "keywords": ["media", "média", "press", "articles", "publikace"],
+    "acf": {
+        "mode": "edit",
+        "renderTemplate": "template.php"
+    },
+    "viewScript": "annav_media-grid",
+    "supports": {
+        "spacing": {
+            "margin": true,
+            "padding": true
+        },
+        "anchor": true,
+        "align": false
+    }
+}

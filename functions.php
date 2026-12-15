@@ -162,6 +162,36 @@ function acf_should_wrap_innerblocks( $wrap, $name ) {
 }
 require_once get_template_directory() . '/inc/annav_auth.php';
 
+/*   — — —  — — — — — — — — — — — — */
+/* FIXED THEME STRINGS – translatable in Polylang
+/* (Languages → Translations, group "annav_theme")
+/*   — — —  — — — — — — — — — — — — */
+function annav_theme_strings() {
+	return array(
+		'Přečíst článek', // media grid – link to article
+		'Všechna média',  // media grid – close detail, back to grid
+	);
+}
+
+add_action( 'init', 'annav_register_theme_strings' );
+function annav_register_theme_strings() {
+	if ( ! function_exists( 'pll_register_string' ) ) {
+		return;
+	}
+	foreach ( annav_theme_strings() as $string ) {
+		pll_register_string( $string, $string, 'annav_theme' );
+	}
+}
+
+/**
+ * Translated theme string (Polylang), falls back to the source string.
+ *
+ * @param string $string Source string, registered in annav_theme_strings().
+ */
+function annav_str( $string ) {
+	return function_exists( 'pll__' ) ? pll__( $string ) : $string;
+}
+
 add_filter( 'acf/blocks/default_block_version', function() {
     return 3;
 });

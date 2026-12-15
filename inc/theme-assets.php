@@ -118,6 +118,24 @@ function annav_enqueue_frontend_assets() {
 		true
 	);
 
+	// Registered only – enqueued by blocks that need them
+	// (block-media-grid/block.json "viewScript": "annav_media-grid").
+	wp_register_script(
+		'annav_flip',
+		$theme_uri . '/assets/js/libs/Flip.min.js',
+		array( 'annav_gsap' ),
+		annav_asset_version( '/assets/js/libs/Flip.min.js' ),
+		true
+	);
+
+	wp_register_script(
+		'annav_media-grid',
+		$theme_uri . '/assets/js/media-grid.js',
+		array( 'annav_gsap', 'annav_flip' ),
+		annav_asset_version( '/assets/js/media-grid.js' ),
+		true
+	);
+
 	wp_enqueue_script(
 		'annav_theme-front',
 		$theme_uri . '/assets/js/theme-front.js',

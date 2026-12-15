@@ -1,0 +1,141 @@
+{
+    "key": "group_6b2f0a1c4d7e1",
+    "title": "BLOCK media grid",
+    "fields": [
+        {
+            "key": "field_6b2f0a1c4d801",
+            "label": "Media mentions",
+            "name": "media_items",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "One row = one article. Drag rows to change the order.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_6b2f0a1c4d803",
+            "button_label": "Přidat článek",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_6b2f0a1c4d802",
+                    "label": "Image",
+                    "name": "mi_image",
+                    "aria-label": "",
+                    "type": "image",
+                    "instructions": "Thumbnail is cropped to 4:3, detail shows the full image.",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "id",
+                    "library": "all",
+                    "min_width": "",
+                    "min_height": "",
+                    "min_size": "",
+                    "max_width": "",
+                    "max_height": "",
+                    "max_size": "",
+                    "mime_types": "",
+                    "allow_in_bindings": 0,
+                    "preview_size": "medium",
+                    "parent_repeater": "field_6b2f0a1c4d801"
+                },
+                {
+                    "key": "field_6b2f0a1c4d803",
+                    "label": "Article title",
+                    "name": "mi_title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "35",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_6b2f0a1c4d801"
+                },
+                {
+                    "key": "field_6b2f0a1c4d804",
+                    "label": "Media / outlet",
+                    "name": "mi_outlet",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "35",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "Arch Daily",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_6b2f0a1c4d801"
+                },
+                {
+                    "key": "field_6b2f0a1c4d805",
+                    "label": "Article link",
+                    "name": "mi_link",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "Link text is optional – empty shows the default \"Read article\" label.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_6b2f0a1c4d801"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf\/media-grid"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "enable_acf_abilities": 1,
+    "ai_description": "",
+    "modified": 1797340000
+}

@@ -1,0 +1,200 @@
+/* MEDIA GRID – blocks/block-media-grid, assets/js/media-grid.js
+ *
+ * States:
+ *   grid      – .media-grid
+ *   expanded  – .media-grid.is-expanded + .media-grid--item.is-active
+ * Flip (GSAP) animates between them; CSS only describes the end states.
+ *
+ * Imported after _00-css3-transforms (uses $clip-hidden + clip-reveal).
+ */
+
+.media-grid {
+	--mg-cols: 12;
+	--mg-span: 6;            // grid item: 2 per row
+	--mg-span-active: 12;    // expanded item
+	--mg-row-gap: calc(var(--pad-T) * 2.2);
+	--mg-max-H: 84svh;       // expanded image never taller than this
+	scroll-margin-top: var(--pad-T); // media-grid.js scrolls the grid top here on expand
+	padding-bottom: calc(var(--pad-T) * 5); // space above the footer (Figma)
+
+	@include mq(mq-land-M-UP) {
+		--mg-span: 3;          // 4 per row
+		--mg-span-active: 10;  // ~83% width, as in Figma
+	}
+
+	&--list {
+		display: grid;
+		grid-template-columns: repeat(var(--mg-cols), minmax(0, 1fr));
+		column-gap: var(--gap);
+		row-gap: var(--mg-row-gap);
+		align-items: start;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&--item {
+		grid-column: span var(--mg-span);
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		min-width: 0;
+		&::before {
+			content: none;  // no list bullets from _0-ul
+		}
+	}
+
+	// Thumbnail = link to article (no JS) / expand trigger (JS).
+	&--trigger {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		text-align: left;
+		cursor: zoom-in;
+		&:focus-visible {
+			outline: 1px solid var(--annav-blue);
+			outline-offset: 3px;
+		}
+	}
+
+	&--img {
+		position: relative;
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		background-color: hsla(var(--annav-sand-hsl), .35);
+	}
+	&--img_el,
+	&--img img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	&--caption {
+		padding-top: calc(var(--gap) * 1.4);
+		p {
+			margin: 0;
+		}
+	}
+	.muted {
+		color: var(--annav-muted);
+	}
+
+	&--detail {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: calc(var(--gap) * 1.2);
+		padding-top: calc(var(--pad-T) * 1.6);
+		&[hidden] {
+			display: none;
+		}
+	}
+	&--read,
+	&--close {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		color: inherit;
+		text-decoration: none;
+		cursor: pointer;
+		&:hover,
+		&:focus-visible {
+			text-decoration: underline;
+			text-underline-offset: .2em;
+		}
+	}
+	&--close {
+		color: var(--annav-blue);
+	}
+
+	/* EXPANDED */
+	&.is-expanded {
+		.media-grid--item:not(.is-active) {
+			display: none;
+		}
+		.media-grid--item.is-active {
+			grid-column: 1 / span var(--mg-span-active);
+			.media-grid--trigger {
+				// Full image always visible: shrink width for tall images.
+				// Set on the link (not the image box), so the empty space
+				// next to a portrait image doesn't link to the article.
+				width: min(100%, calc(var(--mg-max-H) * var(--ar, 1.3333)));
+			}
+			a.media-grid--trigger {
+				cursor: alias;
+			}
+			button.media-grid--trigger {
+				cursor: default;
+			}
+			.media-grid--img {
+				aspect-ratio: var(--ar, 4 / 3);
+			}
+		}
+	}
+
+	// While Flip runs, absolute-positioned leaving items must not catch clicks.
+	&.is-flipping {
+		pointer-events: none;
+	}
+}
+
+/* SCROLL REVEAL – same clip reveal as .scroll-trigger--clip,
+ * theme-front.js adds .inView to .scroll-trigger items. */
+.js {
+	.media-grid--item.scroll-trigger {
+		--stagger-int: 0;
+		@include mq(mq-land-M-UP) {
+			&:nth-child(4n+2) { --stagger-int: .15; }
+			&:nth-child(4n+3) { --stagger-int: .3; }
+			&:nth-child(4n+4) { --stagger-int: .45; }
+		}
+		@include mq(mq-portr) {
+			&:nth-child(2n) { --stagger-int: .15; }
+		}
+
+		.media-grid--img {
+			clip-path: $clip-hidden;
+			img {
+				opacity: 0;
+				transform: scale(1.04);
+				transition:
+					opacity #{$base-T}s 0.0s ease-in-out,
+					transform #{$scroll-transistion-duration}s 0.0s ease-in-out;
+			}
+		}
+		.media-grid--caption {
+			opacity: 0;
+			transition: opacity #{$base-T}s 0.0s ease-in-out;
+		}
+
+		&.inView {
+			.media-grid--img {
+				@include clip-reveal;
+				img {
+					opacity: 1;
+					transform: scale(1.00);
+					transition-delay: calc(var(--stagger-int, 0) * 1.0s);
+				}
+			}
+			.media-grid--caption {
+				opacity: 1;
+				transition-delay: calc((#{$base-T} + var(--stagger-int)) * 1.0s);
+			}
+		}
+
+		// Set by media-grid.js once an item was revealed: a display:none → block
+		// toggle (expand/close) would otherwise replay the keyframe reveal.
+		&.is-revealed .media-grid--img {
+			animation: none;
+		}
+	}
+}

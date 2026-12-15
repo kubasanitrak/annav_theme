@@ -306,6 +306,18 @@ $clip-hidden: inset(calc(var(--pad-T) * 1.2) 0px calc(var(--pad-T) * 1.2) 0px);
 			opacity: 0.0;
 		    font-variation-settings: 'wght' 10;
 		}
+		.project-detail--caption_col {
+			opacity: 0;
+			transform: translateY($prlx-dist);
+			@include css-paralax(4, .875);
+		}
+	}
+	.loaded {
+		.project-detail--caption_col {
+			opacity: 1;
+			transform: translateY(0);
+			@include css-paralax(4, .875);
+		}
 	}
 
 	// Hero: same reveal as .scroll-trigger--clip, without the image fade.
@@ -333,6 +345,8 @@ $clip-hidden: inset(calc(var(--pad-T) * 1.2) 0px calc(var(--pad-T) * 1.2) 0px);
 		}
 	}
 
+
+
 	.header-title,
 	.project-detail--title {
 		opacity: 1.0;
@@ -354,8 +368,7 @@ $clip-hidden: inset(calc(var(--pad-T) * 1.2) 0px calc(var(--pad-T) * 1.2) 0px);
 		transition-delay: 0.0s, $intro-t*0.5;
 	}
 
-	.loaded {
-	}
+	
 }
 
 

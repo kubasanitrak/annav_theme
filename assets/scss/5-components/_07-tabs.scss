@@ -59,7 +59,7 @@
 
 	.nabidka-tabs--content {
 		margin-top: var(--pad-T);
-		// overflow: hidden;
+		overflow: hidden;
 		.list-row {
 			text-align: center;
 		}
@@ -149,6 +149,11 @@
 
 .thumb-preview {
 	position: fixed;
-	width: calc((100% - (var(--gap) * 3)) / 2.5);
+	width: calc((100% - (var(--pad-R) * 2)) / 6);
+	right: var(--pad-R);
 	z-index: 100;
+	img {
+		width: 100%;
+		max-width: 100%;
+	}
 }

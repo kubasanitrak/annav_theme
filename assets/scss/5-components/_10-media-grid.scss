@@ -54,7 +54,7 @@
 		background: none;
 		color: inherit;
 		text-align: left;
-		cursor: zoom-in;
+		// cursor: zoom-in;
 		&:focus-visible {
 			outline: 1px solid var(--annav-blue);
 			outline-offset: 3px;
@@ -68,6 +68,17 @@
 		aspect-ratio: 4 / 3;
 		overflow: hidden;
 		background-color: hsla(var(--annav-sand-hsl), .35);
+		&::before {
+			content: "";
+			display: block;
+			position: absolute;
+			top: 0;
+			left: 0;
+			z-index: 2;
+			width: 100%;
+			height: 100%;
+			background-color: hsla(var(--annav-blue-hsl), 0.0);
+		}
 	}
 	&--img_el,
 	&--img img {
@@ -173,7 +184,9 @@
 		}
 		.media-grid--caption {
 			opacity: 0;
-			transition: opacity #{$base-T}s 0.0s ease-in-out;
+			transition: 
+				transform #{$dur}s 0.0s ease-in-out,
+				opacity #{$base-T}s 0.0s ease-in-out;
 		}
 
 		&.inView {
@@ -187,7 +200,9 @@
 			}
 			.media-grid--caption {
 				opacity: 1;
-				transition-delay: calc((#{$base-T} + var(--stagger-int)) * 1.0s);
+				transition-delay: 
+					0.0s, 
+					calc((#{$base-T} + var(--stagger-int)) * 1.0s);
 			}
 		}
 

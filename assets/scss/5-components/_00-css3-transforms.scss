@@ -477,7 +477,23 @@ $clip-hidden: inset(calc(var(--pad-T) * 1.2) 0px calc(var(--pad-T) * 1.2) 0px);
 	}
 }
 
-
+.media-grid--item {
+	.media-grid--caption {
+		transform: translateY(0);
+		// transition: transform #{$dur}s 0.0s ease-in-out;
+	}
+	.media-grid--img::before {
+		transition: background-color #{$dur}s 0.0s ease-in-out;
+	}
+	&:not(.is-active):hover {
+		.media-grid--caption {
+			transform: translateY(calc(var(--gap) * -0.75));
+		}
+		.media-grid--img::before {
+			background-color: hsla(var(--annav-blue-hsl), 0.6);
+		}
+	}
+}
 form {
 	input[type="text"],
 	input[type="number"],

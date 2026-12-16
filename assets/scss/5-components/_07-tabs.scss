@@ -67,11 +67,21 @@
 			display: inline-block;
 		}
 	}
-	.nabidka-tabs--content_drinks > *,
-	.nabidka-tabs--content_dishes > * {
+	.nabidka-tabs--content_drinks,
+	.nabidka-tabs--content_dishes {
 		transition:
 			max-height 0 0 ease-none,
-			opacity $global-transistion-duration #{$dur}s ease-in-out;
+			opacity #{$dur}s 0.0s ease-in-out;
+		.list-row,
+		.archive-row {
+			opacity: 0;
+			transform: translateY($prlx-dist);
+			@include css-paralax(40, .5);
+			// transition:
+				// max-height 0 0 ease-none,
+				// opacity $global-transistion-duration #{$dur}s ease-in-out,
+				// transform $global-transistion-duration #{$dur}s ease-in-out;
+		}
 	}
 	.nabidka-tabs--radio_1:checked {
 		& ~ nav::after {
@@ -87,9 +97,10 @@
 			z-index: 2;
 			opacity: 1;
 			max-height: initial;
-			> * {
+			.list-row {
 				opacity: 1;
-				max-height: initial;
+				transform: translateY(0);
+				// max-height: initial;
 			}
 		}
 		& ~ .nabidka-tabs--content_dishes {
@@ -97,9 +108,10 @@
 			opacity: 0;
 			max-height: 0;
 			margin-top: 0;
-			> * {
+			.archive-row  {
 				opacity: 0;
-				max-height: 0;
+				transform: translateY($prlx-dist);
+				// max-height: 0;
 			}
 			a.archive-row--link {
 				pointer-events: auto;
@@ -125,18 +137,20 @@
 			max-height: 0;
 			margin-top: 0;
 			z-index: 0;
-			> * {
+			.list-row {
 				opacity: 0;
-				max-height: 0;
+				// max-height: 0;
+				transform: translateY($prlx-dist);
 			}
 		}
 		& ~ .nabidka-tabs--content_dishes {
 			opacity: 1;
 			max-height: initial;
 			z-index: 2;
-			> * {
+			.archive-row {
 				opacity: 1;
-				max-height: initial;
+				transform: translateY(0);
+				// max-height: initial;
 			}
 			a.archive-row--link {
 				// z-index: 10;

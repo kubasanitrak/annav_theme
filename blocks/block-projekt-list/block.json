@@ -3,7 +3,7 @@
     "title": "Projekt List (ACF block)",
     "description": "A custom query block.",
     "category": "formatting",
-    "icon": "<svg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'><path d='M5 1h14v2H5V1ZM5 9h14v1H5V9ZM5 11h15v1H5v-1ZM5 13h10v1H5v-1ZM5 17h10v1H5v-1ZM5 15h14v1H5v-1ZM1 3 0 4l2 2 2-2-1-1-1 1-1-1ZM5 4.5h10v2H5v-2Z'/></svg>",
+    "icon": "<svg viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg'><path d='M0 0h14v2H0zM0 17h21v2H0zM36 0v11H24V0zM26 9h8V2h-8zM36 17v11H24V17zm-10 9h8v-7h-8z'/> <path d='m31 5 2 3h-4zM31 22l2 3h-4z'/> <path d='M28.5 6 30 8h-3zM28.5 23l1.5 2h-3z'/> <circle cx='28' cy='4' r='1' /> <circle cx='28' cy='21' r='1' /> <path d='M0 4h19v2H0zM0 21h19v2H0zM0 8h11v2H0zM0 25h15v2H0z'/></svg>",
     "keywords": ["project list", "projekty"],
     "acf": {
         "mode": "edit",

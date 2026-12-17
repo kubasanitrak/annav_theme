@@ -3,7 +3,7 @@
     "title": "Media Grid (ACF block)",
     "description": "Grid of media mentions – thumbnail, article title, outlet. Click opens the detail with the full image and article link.",
     "category": "formatting",
-    "icon": "<svg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'><path d='M1 2h8v6H1V2Zm10 0h8v6h-8V2ZM1 11h8v6H1v-6Zm10 0h8v6h-8v-6Z'/></svg>",
+    "icon": "<svg viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg'><path d='M16 0v11H0V0zM2 9h12V2H2z'/> <path d='M6 4 3 8h6z'/> <path d='M9.5 5 7 8h5z'/> <circle cx='12' cy='4' r='1'/> <path d='M0 13h14v2H0zM36 0v11H20V0zM22 9h12V2H22z'/> <path d='m30 4 3 4h-6z'/> <path d='M26.5 5 29 8h-5z'/> <circle cx='24' cy='4' r='1'/> <path d='M20 13h11v2H20zM0 31h11v2H0zM16 18v11H0V18zM2 27h12v-7H2z'/> <path d='m7 22-3 4h6z'/> <path d='M10.5 23 8 26h5z'/> <circle cx='4' cy='22' r='1'/> <path d='M20 31h13v2H20zM36 18v11H20V18zm-14 9h12v-7H22z'/> <path d='m29 22 3 4h-6z'/> <path d='m25.5 23 2.5 3h-5z'/> <circle cx='32' cy='22' r='1'/></svg>",
     "keywords": ["media", "média", "press", "articles", "publikace"],
     "acf": {
         "mode": "edit",

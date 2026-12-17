@@ -75,26 +75,7 @@
 		}
 	}
 
-	function setStickyOffsetVariables() {
-		const elements = document.querySelectorAll('.faq-item--headline');
-		const viewportHeight = window.innerHeight;
-		const totalHeight = Array.from(elements).reduce(
-			(sum, element) => sum + element.offsetHeight,
-			0
-		);
-
-		if (totalHeight <= viewportHeight) {
-			let previousHeight = 0;
-			elements.forEach((element, index) => {
-				previousHeight = element.offsetHeight * index;
-				element.style.setProperty('--sticky-offset', `${previousHeight}`);
-			});
-		} else {
-			elements.forEach((element) => {
-				element.style.setProperty('--sticky-offset', '1');
-			});
-		}
-	}
+	
 
 	function bindPreventDefaults() {
 		preventDefaultLinks.forEach((el) => {
@@ -217,7 +198,7 @@
 					if(_bgVideo) {
 						if(_bgVideo.playing) {
 							_bgVideo.pause();
-console.log("pausing video");
+// console.log("pausing video");
 						}
 					}
 					if (siteHeader) {
@@ -237,7 +218,7 @@ console.log("pausing video");
 					}
 					if(_bgVideo) {
 						if(!_bgVideo.playing) _bgVideo.play();
-console.log("playing video");
+// console.log("playing video");
 					}
 				}
 			}, 500)
@@ -247,7 +228,6 @@ console.log("playing video");
 			'resize',
 			debounce(function () {
 				winH = window.innerHeight;
-				setStickyOffsetVariables();
 			}, 200)
 		);
 	}
@@ -272,7 +252,6 @@ console.log("playing video");
 		addMenuBtnListeners();
 		bindPreventDefaults();
 		addWindowListeners();
-		setStickyOffsetVariables();
 		loadVideoSrc();
 	}
 
@@ -287,7 +266,7 @@ console.log("playing video");
 /* INLINE VIDEO RELATED */
 	function loadVideoSrc() {
 		if(!videos) return;
-console.log("video loading");
+// console.log("video loading");
 		videos.forEach((videoItem)=> {
 			if(videoItem.dataset.videosrc_portrait) {
 				addSourceToVideo(videoItem, videoItem.dataset.videosrc_portrait + '.mp4', 'video/mp4', true);

@@ -1,0 +1,13 @@
+{
+    "name": "acf/inline-video",
+    "title": "Inline Video (ACF Block)",
+    "description": "Self hosted video",
+    "category": "formatting",
+    "icon": "video-alt2",
+    "keywords": ["inline-video", "video"],
+    "acf": {
+        "mode": "edit",
+        "renderTemplate": "template.php"
+    },
+    "align": "full"
+}

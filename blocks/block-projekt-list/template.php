@@ -19,6 +19,10 @@
 ?>
 
 <?php
+// ID of the post the block is placed on (ACF passes $post_id, also in the editor preview).
+$current_post_ID = ! empty( $post_id ) && is_numeric( $post_id ) ? (int) $post_id : get_queried_object_id();
+$exclude_current = (bool) get_field( 'archive_exclude_current' );
+
 $argType = get_field( 'loop_argument_type' );
 
 
@@ -27,6 +31,7 @@ if( $argType == "count" ) :
     // AN ARRAY OF CATEGORY IDS A POST SHOULD HAVE.
     'post_type' => 'projekt',
     'order' => 'ASC',
+    'post_status' => 'publish',
     'posts_per_page' => get_field( 'projekt_count' )
   );
 else:
@@ -52,11 +57,14 @@ if ( $the_query->have_posts() ) :
 
         $projekt_ID = get_the_ID();
         $projekt_TITLE = get_the_title();
+        $projekt = get_post($projekt_ID); 
         $projekt_PERMALINK = get_the_permalink( $projekt_ID, false); 
-        #$projekt = get_post($projekt_ID); 
-        #$featured_img_url = get_the_post_thumbnail_url($projekt, 'full') ? get_the_post_thumbnail_url($projekt, 'full') : "";
+        $featured_img_url = get_the_post_thumbnail_url($projekt, 'large') ? get_the_post_thumbnail_url($projekt, 'large') : "";
 
-        $markup_TAB_LIST .= '<div class="list-row"><h3 class="taC"><a href="';
+        $markup_TAB_LIST .= '<div class="list-row thumb-reveal-on-hover" data-thumb="';
+        $markup_TAB_LIST .= $featured_img_url;
+        $markup_TAB_LIST .= '">';
+        $markup_TAB_LIST .= '<h3 class="taC"><a href="';
         $markup_TAB_LIST .= $projekt_PERMALINK;
         $markup_TAB_LIST .= '">';
         $markup_TAB_LIST .= $projekt_TITLE;
@@ -75,8 +83,12 @@ if ( $the_query->have_posts() ) :
 $args_archive = array(
     'post_type' => 'projekt',
     'order' => 'ASC',
+    'post_status' => 'publish',
     'posts_per_page' => -1
 );
+if ( $exclude_current && $current_post_ID ) :
+    $args_archive['post__not_in'] = array( $current_post_ID );
+endif;
 $archive_query = new WP_Query( $args_archive );
 
 if ( $archive_query->have_posts() ) : 
@@ -96,7 +108,7 @@ if ( $archive_query->have_posts() ) :
 ?>
 
     <?php
-        $markup_TAB_ARCHIVE .= '<div class="archive-row" data-thumb="';
+        $markup_TAB_ARCHIVE .= '<div class="archive-row thumb-reveal-on-hover" data-thumb="';
         $markup_TAB_ARCHIVE .= $featured_img_url;
         $markup_TAB_ARCHIVE .= '">';
         $markup_TAB_ARCHIVE .= '<div class="archive-col archive-col--title">';

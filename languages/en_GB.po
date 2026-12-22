@@ -48,5 +48,38 @@ msgstr "Reset password"
 msgid "read more"
 msgstr "read more"
 
+msgid "Navigation"
+msgstr "Navigation"
+
+msgid "Language"
+msgstr "Language"
+
+msgid "Projects"
+msgstr "Projects"
+
+msgid "Archive"
+msgstr "Archive"
+
+msgid "Scope"
+msgstr "Scope"
+
+msgid "Typology"
+msgstr "Typology"
+
+msgid "Year"
+msgstr "Year"
+
+msgid "Location"
+msgstr "Location"
+
+msgid "Mail us"
+msgstr "Mail us"
+
+msgid "Fast travel"
+msgstr "Fast travel"
+
+msgid "Back to top"
+msgstr "Back to top"
+
 msgid "Sorry, there are no items to display"
 msgstr "Sorry, there are no items to display"

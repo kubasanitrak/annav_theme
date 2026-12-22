@@ -93,6 +93,27 @@
             "bidirectional": 0,
             "ui": 1,
             "bidirectional_target": []
+        },
+        {
+            "key": "field_68d043898c635",
+            "label": "Archive: exclude current Projekt",
+            "name": "archive_exclude_current",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Hide the Projekt this block is placed on from the Archive tab list.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "ui": 1
         }
     ],
     "location": [
@@ -116,5 +137,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1796749079
+    "modified": 1797614941
 }

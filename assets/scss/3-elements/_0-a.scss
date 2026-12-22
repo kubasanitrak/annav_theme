@@ -5,9 +5,11 @@ a {
 .menu a,
 .section-footer--col a,
 .main-nav-list a,
-.foot-nav-list a {
+.foot-nav-list a,
+.foot-navlist a {
 	// &,
 	&:not(.btn),
+	&.foot-navlist--social_link,
 	&.hover-underline {
 		position: relative;
 		overflow: hidden;

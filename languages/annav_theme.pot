@@ -49,5 +49,38 @@ msgstr ""
 msgid "read more"
 msgstr ""
 
+msgid "Navigation"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "Archive"
+msgstr ""
+
+msgid "Scope"
+msgstr ""
+
+msgid "Typology"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "Mail us"
+msgstr ""
+
+msgid "Fast travel"
+msgstr ""
+
+msgid "Back to top"
+msgstr ""
+
 msgid "Sorry, there are no items to display"
 msgstr ""

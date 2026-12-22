@@ -263,6 +263,8 @@ html {
 		}
 	}
 
+
+
 	&-full-width {
 	}
 
@@ -348,6 +350,15 @@ html {
 		> ol {
 			padding-left: var(--pad-R);
 		}
+	}
+}
+
+.inline-video--container {
+	overflow: hidden;
+	// background-color: transparent;
+	video {
+		width: 100%;
+		max-width: 100%;
 	}
 }
 

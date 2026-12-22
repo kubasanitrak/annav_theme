@@ -34,8 +34,8 @@
 		</div>
 		
 		<div class="section-footer--col">
-			<p class="plain label">Fast travel</p>
-			<p class="plain strong"><a href="#wrapper-id">Back to top</a></p>
+			<p class="plain label"><?php _e('Fast travel', 'annav_theme'); ?></p>
+			<p class="plain strong"><a href="#wrapper-id"><?php _e('Back to top', 'annav_theme'); ?></a></p>
 		</div>
 
 		<div class="section-footer--col">
@@ -58,7 +58,7 @@
 				$studio_mail_label = get_field('studio_email_label', 'option'); 
 				if($studio_mail_label) :
 			?>
-			<p class="plain label"><?php echo $studio_mail_label; ?></p>
+			<p class="plain label"><?php _e('Mail us', 'annav_theme'); ?></p>
 			<?php endif; ?>
 			<?php
 				$studio_mail = get_field('studio_email', 'option'); 

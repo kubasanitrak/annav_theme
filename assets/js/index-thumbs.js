@@ -11,7 +11,7 @@
 		return !isPortrait() && !isIOS && !isAndroid;
 	}
 
-	document.querySelectorAll(".nabidka-tabs--content_dishes .archive-row").forEach(function (item) {
+	document.querySelectorAll(".nabidka-tabs .thumb-reveal-on-hover").forEach(function (item) {
 		item.addEventListener("mouseenter", function (event) {
 			var src = item.getAttribute("data-thumb");
 			if (!isDesktop() || !src) {

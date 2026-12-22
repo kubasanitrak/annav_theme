@@ -287,7 +287,8 @@ add_filter(
 
 function annav_hide_admin_bar_for_subscribers() {
 	// if ( ! current_user_can( 'subscriber' ) ||  current_user_can( 'member' )) {
-	if ( ! current_user_can( 'administrator' ) ) {
+	// Hide only for users who cannot edit content (subscribers etc.); editors keep the bar.
+	if ( ! current_user_can( 'edit_posts' ) ) {
 		show_admin_bar( false );
 	}
 }

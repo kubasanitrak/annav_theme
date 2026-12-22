@@ -48,5 +48,38 @@ msgstr "Obnovit heslo"
 msgid "read more"
 msgstr "číst dále"
 
+msgid "Navigation"
+msgstr "Navigace"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Projects"
+msgstr "Projekty"
+
+msgid "Archive"
+msgstr "Archiv"
+
+msgid "Scope"
+msgstr "Rozsah"
+
+msgid "Typology"
+msgstr "Typologie"
+
+msgid "Year"
+msgstr "Rok"
+
+msgid "Location"
+msgstr "Lokalita"
+
+msgid "Mail us"
+msgstr "Napište nám"
+
+msgid "Fast travel"
+msgstr "Rychlý přesun"
+
+msgid "Back to top"
+msgstr "Zpět na úvod"
+
 msgid "Sorry, there are no items to display"
 msgstr "Omlouváme se, nejsou žádné položky k zobrazení"

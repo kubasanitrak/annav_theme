@@ -15,6 +15,11 @@ has portrait variant
 
 */    
 
+    $block_id = $block['id'];
+    if ( ! empty( $block['anchor'] ) ) :
+        $block_id = esc_attr( $block['anchor'] );
+    endif;
+
     $IS_CLIPPATH = get_field('is_clippath');
 
     $CLS_W = 'section section-content scroll-trigger full-width inline-video--container';
@@ -57,13 +62,13 @@ has portrait variant
     
 ?>
 
-<div class="<?php echo esc_attr( $classes ); ?>" >
+<div  data-theme="default" class="<?php echo esc_attr( $classes ); ?>" >
         <?php 
 
             $VIDEO_MARKUP = '';
             $VIDEO_MARKUP .= '<video lazyload playsinline autoplay muted loop poster="';
             $VIDEO_MARKUP .= esc_html($VIDEOPOSTER);
-            $VIDEO_MARKUP .= '" id="bgvidID" class="playing web-video lazyload autoplay-anim inline-video" ';
+            $VIDEO_MARKUP .= '" id="' . $block_id . '" class="playing web-video lazyload autoplay-anim inline-video" ';
             // $VIDEO_MARKUP .= 'data-videosrc_portrait="'
             // $VIDEO_MARKUP .= 
             // $VIDEO_MARKUP .= '"';

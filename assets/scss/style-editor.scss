@@ -90,3 +90,11 @@ html :where(.editor-styles-wrapper) {
     }
 }
 
+.inline-video--container {
+    overflow: hidden;
+    video {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+

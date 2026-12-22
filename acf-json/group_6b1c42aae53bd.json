@@ -3,6 +3,27 @@
     "title": "Site Settings FIELDS",
     "fields": [
         {
+            "key": "field_6b250029068d5",
+            "label": "Studio Header - Info",
+            "name": "studio_info",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Studio",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_6b1c42ab557cb",
             "label": "Studio - Label",
             "name": "studio_label",
@@ -108,5 +129,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1797014854
+    "modified": 1797588130
 }

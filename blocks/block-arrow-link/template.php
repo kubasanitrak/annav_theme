@@ -12,9 +12,11 @@ if ( ! empty( $block['className'] ) ) {
     $classes .= ' ' . $block['className'];
 }
 
-$block_id = '';
+// $block_id = '';
 if ( ! empty( $block['anchor'] ) ) {
     $block_id = esc_attr( $block['anchor'] );
+} else {
+    $block_id = $block['id'];
 }
 
 $label = get_field( 'arr_link_label' );

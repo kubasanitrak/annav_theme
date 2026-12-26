@@ -13,10 +13,15 @@
 $CLS_W   = 'section section-media-grid media-grid';
 $classes = ( ! empty( $block['className'] ) ) ? sprintf( $CLS_W . ' %s', $block['className'] ) : $CLS_W;
 
-$block_id = '';
-if ( ! empty( $block['anchor'] ) ) :
-	$block_id = esc_attr( $block['anchor'] );
-endif;
+// $block_id = '';
+// if ( ! empty( $block['anchor'] ) ) :
+//     $block_id = esc_attr( $block['anchor'] );
+// endif;
+if ( ! empty( $block['anchor'] ) ) {
+    $block_id = esc_attr( $block['anchor'] );
+} else {
+    $block_id = $block['id'];
+}
 
 // Unique prefix for aria-controls ids – several grids may sit on one page.
 $uid = 'media-' . substr( md5( $block['id'] ?? uniqid() ), 0, 6 );

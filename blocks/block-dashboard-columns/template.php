@@ -12,9 +12,14 @@ if ( ! empty( $block['className'] ) ) {
     $classes .= ' ' . $block['className'];
 }
 
-$block_id = '';
+ // $block_id = '';
+// if ( ! empty( $block['anchor'] ) ) :
+//     $block_id = esc_attr( $block['anchor'] );
+// endif;
 if ( ! empty( $block['anchor'] ) ) {
     $block_id = esc_attr( $block['anchor'] );
+} else {
+    $block_id = $block['id'];
 }
 
 $title = get_field( 'col_title' );

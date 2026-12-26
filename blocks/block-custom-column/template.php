@@ -8,7 +8,8 @@
 
     $CLS_W = 'split-cols--item';
 
-    $IS_IMG = get_field( 'is_img' );
+    $IS_IMG   = get_field( 'is_img' );
+    $IS_VIDEO = ! $IS_IMG && get_field( 'is_video' );
 
     $isFullWidth = get_field( 'is_full_width' );
     $customWidth = get_field( 'width_perc' );
@@ -35,10 +36,15 @@
 
     $classes = ( ! empty( $block['className'] ) ) ? sprintf( $CLS_W . ' %s', $block['className'] ) : $CLS_W;
 
-    $block_id = '';
-    if ( ! empty( $block['anchor'] ) ) :
+    // $block_id = '';
+    // if ( ! empty( $block['anchor'] ) ) :
+    //     $block_id = esc_attr( $block['anchor'] );
+    // endif;
+    if ( ! empty( $block['anchor'] ) ) {
         $block_id = esc_attr( $block['anchor'] );
-    endif;
+    } else {
+        $block_id = $block['id'];
+    }
 
     $inline_style = sprintf(
         '--inset-t:%d%%;--inset-r:%d%%;--inset-b:%d%%;--inset-l:%d%%;',
@@ -161,12 +167,56 @@
                 ?>
                 </div>
             <?php
+            #$IMGS is true
             endif;
             ?>
+    <?php
+        elseif ( $IS_VIDEO ) :
+            $VIDEO = get_field( 'column_video' );
+
+            if ( ! empty( $VIDEO['url'] ) ) :
+                $poster_ID     = get_field( 'column_video_poster' );
+                $VIDEOPOSTER   = $poster_ID ? wp_get_attachment_image_url( $poster_ID, 'full' ) : '';
+                $videoCAPTION  = get_field( 'video_caption' );
+                $videoCAPTION2 = get_field( 'video_caption2' );
+
+                // Reserves the right box before the video is loaded.
+                // Not named --aspect-ratio: header.php's critical CSS styles that one as a padding box.
+                $video_style = '';
+                if ( ! empty( $VIDEO['width'] ) && ! empty( $VIDEO['height'] ) ) :
+                    $video_style = sprintf( '--video-aspect-ratio: %d/%d', $VIDEO['width'], $VIDEO['height'] );
+                endif;
+    ?>
+            <div class="split-cols--item---inner">
+                <div class="split-cols--item---img_container split-cols--item---video_container" style="<?php echo esc_attr( $video_style ); ?>">
+                    <?php // Sources are added after window load, playback follows the viewport – see theme-front.js. ?>
+                    <video class="inline-video" muted loop playsinline preload="none"
+                        <?php if ( $VIDEOPOSTER ) : ?>
+                        poster="<?php echo esc_url( $VIDEOPOSTER ); ?>"
+                        <?php endif; ?>
+                        data-videosrc="<?php echo esc_url( preg_replace( '/\.mp4$/i', '', $VIDEO['url'] ) ); ?>"></video>
+                    <?php if ( $videoCAPTION || $videoCAPTION2 ) : ?>
+                        <div class="split-cols--item---caption">
+                            <?php if ( $videoCAPTION ) : ?>
+                                <p class="plain split-cols--item---caption_txt"><?php echo esc_html( $videoCAPTION ); ?></p>
+                            <?php endif; ?>
+                            <?php if ( $videoCAPTION2 ) : ?>
+                                <p class="plain split-cols--item---caption_txt"><?php echo esc_html( $videoCAPTION2 ); ?></p>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+                    <?php if ( $IS_LINK && $PROJECT_LINK ) : ?>
+                        <a href="<?php echo esc_url( $PROJECT_LINK ); ?>" class="abs-link split-cols--item---link"></a>
+                    <?php endif; ?>
+                </div>
+            </div>
+    <?php
+            endif;
+    ?>
     <?php else : ?>
             <div class="split-cols--item---inner">
                 <InnerBlocks/>
             </div>
     <?php endif; ?>
-
+<!-- END IF ISIMG / ISVIDEO -->
 </div>

@@ -92,6 +92,13 @@
 				height: auto;
 			}
 		}
+		&---video_container video {
+			display: block;
+			width: 100%;
+			height: auto;
+			aspect-ratio: var(--video-aspect-ratio, auto);
+			object-fit: cover;
+		}
 		&---caption {
 			padding-block: calc(var(--pad-T, 1rem) * .5) calc(var(--pad-T, 1rem) * 1.5);
 			padding-inline: calc(var(--pad-R, 1rem));

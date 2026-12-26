@@ -24,10 +24,15 @@
     endif;
     //*/
 
-    $block_id = $block['id'];
-    if ( ! empty( $block['anchor'] ) ) :
+     // $block_id = '';
+    // if ( ! empty( $block['anchor'] ) ) :
+    //     $block_id = esc_attr( $block['anchor'] );
+    // endif;
+    if ( ! empty( $block['anchor'] ) ) {
         $block_id = esc_attr( $block['anchor'] );
-    endif;
+    } else {
+        $block_id = $block['id'];
+    }
     
 ?>
 <?php if ( ! $is_preview ) : ?>

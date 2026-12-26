@@ -53,8 +53,7 @@
 	let winH = 0;
 	const scrollMin = 20;
 	let forcePause,
-		videos = document.querySelectorAll(".inline-video"),
-		_bgVideo = document.getElementById('bgvidID');
+		videos = document.querySelectorAll(".inline-video");
 
 
 
@@ -85,10 +84,10 @@
 		});
 	}
 
-	const CLIP_IMG = '.split-cols--item---img_container img';
+	const CLIP_MEDIA = '.split-cols--item---img_container img, .split-cols--item---img_container video[poster]';
 	const CLIP_IMG_TIMEOUT = 3000;
 
-	// Resolve once every clip image is decoded (or failed), so the reveal never
+	// Resolve once every clip image (or video poster) is decoded (or failed), so the reveal never
 	// plays over an empty box. The timeout covers images that never load,
 	// e.g. a lazy image inside a display:none parent.
 	function clipImagesReady(target) {
@@ -96,13 +95,18 @@
 			return Promise.resolve();
 		}
 
-		const imgs = target.querySelectorAll(CLIP_IMG);
-		if (!imgs.length) {
+		const media = target.querySelectorAll(CLIP_MEDIA);
+		if (!media.length) {
 			return Promise.resolve();
 		}
 
 		const decoded = Promise.all(
-			Array.from(imgs, function (img) {
+			Array.from(media, function (item) {
+				let img = item;
+				if (item.poster) {
+					img = new Image();
+					img.src = item.poster;
+				}
 				return img.decode().catch(function () {});
 			})
 		);
@@ -119,24 +123,56 @@
 		});
 	}
 
-	// One-shot: an item is revealed the first time it enters the viewport
-	// (minus the bottom 15%), then is no longer observed.
+	const REVEAL_ITEMS = '.scroll-trigger, .section-hero';
+
+	// One observer, two jobs (viewport minus the bottom 15%):
+	// - reveal: one-shot, the first time an item enters the viewport
+	// - videos: play while their parent is in view, pause when it leaves.
+	//   The parent is observed, not the video – the site header video is
+	//   position: fixed, so it never leaves the viewport itself.
 	function setupIntersectionObserver() {
-		const items = document.querySelectorAll('.scroll-trigger, .section-hero');
+		const items = new Set(document.querySelectorAll(REVEAL_ITEMS));
+		const videosByParent = new Map();
+
+		videos.forEach(function (video) {
+			const parent = video.parentElement;
+			if (!videosByParent.has(parent)) {
+				videosByParent.set(parent, []);
+			}
+			videosByParent.get(parent).push(video);
+			items.add(parent);
+		});
 
 		if (!('IntersectionObserver' in window)) {
-			items.forEach(reveal);
+			document.querySelectorAll(REVEAL_ITEMS).forEach(reveal);
+			videos.forEach(function (video) {
+				setVideoInView(video, true);
+			});
 			return;
 		}
 
 		const observer = new IntersectionObserver(
 			function (entries) {
 				entries.forEach(function (entry) {
+					const target = entry.target;
+					const parentVideos = videosByParent.get(target);
+
+					if (parentVideos) {
+						parentVideos.forEach(function (video) {
+							setVideoInView(video, entry.isIntersecting);
+						});
+					}
+
 					if (!entry.isIntersecting) {
 						return;
 					}
-					observer.unobserve(entry.target);
-					reveal(entry.target);
+					// Video parents stay observed for play/pause.
+					if (!parentVideos) {
+						observer.unobserve(target);
+					}
+					if (target.matches(REVEAL_ITEMS) && !target.classList.contains('inView')) {
+						reveal(target);
+					}
 				});
 			},
 			{ rootMargin: '0px 0px -15% 0px' }
@@ -145,6 +181,34 @@
 		items.forEach(function (item) {
 			observer.observe(item);
 		});
+	}
+
+	const videosInView = new Set();
+	let videoSrcLoaded = false;
+
+	function setVideoInView(video, inView) {
+		if (inView) {
+			videosInView.add(video);
+		} else {
+			videosInView.delete(video);
+		}
+		updateVideoPlayback(video);
+	}
+
+	// Before window load there is no source yet; loadVideoSrc() calls this again.
+	function updateVideoPlayback(video) {
+		if (!videoSrcLoaded) {
+			return;
+		}
+		if (videosInView.has(video)) {
+			// Rejected when paused before it starts, or when autoplay is blocked
+			// (e.g. iOS low power mode) – the poster stays visible.
+// console.log("PLAYING video");
+			video.play().catch(function () {});
+		} else {
+// console.log("pausing video");
+			video.pause();
+		}
 	}
 
 	function addMenuBtnListeners() {
@@ -195,12 +259,6 @@
 				}
 
 				if (scrollTop > winH * 1.15 && scrollDir === 'down') {
-					if(_bgVideo) {
-						if(_bgVideo.playing) {
-							_bgVideo.pause();
-// console.log("pausing video");
-						}
-					}
 					if (siteHeader) {
 						siteHeader.classList.add('scrolled');
 					}
@@ -215,10 +273,6 @@
 				} else if (scrollTop < winH * 1.15 && scrollDir === 'up') {
 					if (siteHeader) {
 						siteHeader.classList.remove('scrolled');
-					}
-					if(_bgVideo) {
-						if(!_bgVideo.playing) _bgVideo.play();
-// console.log("playing video");
 					}
 				}
 			}, 500)
@@ -275,6 +329,9 @@
 			addSourceToVideo(videoItem, videoItem.dataset.videosrc + '.mp4', 'video/mp4', false);
 			addSourceToVideo(videoItem, videoItem.dataset.videosrc + '.webm', 'video/webm', false);
 		});
+		// Videos have preload="none": the file is fetched on the first play().
+		videoSrcLoaded = true;
+		videos.forEach(updateVideoPlayback);
 	}
 
 	function addSourceToVideo(element, src, type, portrait) {
@@ -289,16 +346,6 @@
 		element.appendChild(source);
 	}
 
-	Object.defineProperty(HTMLMediaElement.prototype, "playing", {
-		get: function get() {
-			return !!(
-				this.currentTime > 0 &&
-				!this.paused &&
-				!this.ended &&
-				this.readyState > 2
-			);
-		}
-	});
 /* INLINE VIDEO RELATED */
 
 	// create

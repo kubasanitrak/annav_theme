@@ -12,10 +12,15 @@
     $classes = ( ! empty( $block['className'] ) ) ? sprintf( $CLS_W . ' %s', $block['className'] ) : $CLS_W;
 
     // Support custom id values.
-    $block_id = '';
-    if ( ! empty( $block['anchor'] ) ) :
+    // $block_id = '';
+    // if ( ! empty( $block['anchor'] ) ) :
+    //     $block_id = esc_attr( $block['anchor'] );
+    // endif;
+    if ( ! empty( $block['anchor'] ) ) {
         $block_id = esc_attr( $block['anchor'] );
-    endif;
+    } else {
+        $block_id = $block['id'];
+    }
 ?>
 
 <?php

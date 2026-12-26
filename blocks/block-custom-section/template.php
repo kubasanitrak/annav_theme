@@ -61,7 +61,16 @@
         $DATA_THEME = $BGR_COLOR;
     endif;
 
-    $block_id = esc_attr( get_field( 'id' ) ) ? esc_attr( get_field( 'id' ) ) : '';
+    // $block_id = esc_attr( get_field( 'id' ) ) ? esc_attr( get_field( 'id' ) ) : '';
+    // $block_id = '';
+    // if ( ! empty( $block['anchor'] ) ) :
+    //     $block_id = esc_attr( $block['anchor'] );
+    // endif;
+    if ( ! empty( $block['anchor'] ) ) {
+        $block_id = esc_attr( $block['anchor'] );
+    } else {
+        $block_id = $block['id'];
+    }
 ?>
 
 <div data-theme="<?php echo esc_attr( $DATA_THEME ); ?>"

@@ -60,9 +60,8 @@
         <div class="<?php echo esc_attr( $classes ); ?>" data-anim="video" data-theme="<?php echo esc_attr( $DATA_THEME ); ?>">
             <?php
                 $video_attrs = array(
-                    'lazyload'  => '',
                     'playsinline' => '',
-                    'autoplay'  => '',
+                    'preload'   => 'none',
                     'muted'     => '',
                     'loop'     => '',
                     'poster'    => esc_url( $VIDEOPOSTER ),

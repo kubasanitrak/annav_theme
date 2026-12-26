@@ -58,17 +58,45 @@ has portrait variant
     // Create class attribute allowing for custom "className" values.
     $classes = ( ! empty( $block['className'] ) ) ? sprintf( $CLS_W . ' %s', $block['className'] ) : $CLS_W;
 
+    // $block_id = '';
+    // if ( ! empty( $block['anchor'] ) ) :
+    //     $block_id = esc_attr( $block['anchor'] );
+    // endif;
+    if ( ! empty( $block['anchor'] ) ) {
+        $block_id = esc_attr( $block['anchor'] );
+    } else {
+        $block_id = $block['id'];
+    }
+
+    // Reserves the right box before the video is loaded.
+    // Not named --aspect-ratio: header.php's critical CSS styles that one as a padding box.
+    $style = '';
+    if ( ! empty( $VIDEOSRC['width'] ) && ! empty( $VIDEOSRC['height'] ) ) {
+        $style = sprintf( '--video-aspect-ratio: %d/%d', $VIDEOSRC['width'], $VIDEOSRC['height'] );
+    }
+
     if( $VIDEOS ) :
     
 ?>
-
-<div  data-theme="default" class="<?php echo esc_attr( $classes ); ?>" >
+<div data-theme="default"
+    <?php
+    echo wp_kses_data(
+        get_block_wrapper_attributes(
+            array(
+                'id'    => $block_id,
+                'class' => esc_attr( $classes ),
+                'style' => $style,
+            )
+        )
+    );
+    ?>
+>
         <?php 
 
             $VIDEO_MARKUP = '';
-            $VIDEO_MARKUP .= '<video lazyload playsinline autoplay muted loop poster="';
+            $VIDEO_MARKUP .= '<video playsinline muted loop preload="none" poster="';
             $VIDEO_MARKUP .= esc_html($VIDEOPOSTER);
-            $VIDEO_MARKUP .= '" id="' . $block_id . '" class="playing web-video lazyload autoplay-anim inline-video" ';
+            $VIDEO_MARKUP .= '" class="playing web-video lazyload autoplay-anim inline-video" ';
             // $VIDEO_MARKUP .= 'data-videosrc_portrait="'
             // $VIDEO_MARKUP .= 
             // $VIDEO_MARKUP .= '"';

@@ -357,8 +357,11 @@ html {
 	overflow: hidden;
 	// background-color: transparent;
 	video {
+		display: block;
 		width: 100%;
 		max-width: 100%;
+		aspect-ratio: var(--video-aspect-ratio, auto);
+		object-fit: cover;
 	}
 }
 
